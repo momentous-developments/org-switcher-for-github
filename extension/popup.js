@@ -1,4 +1,4 @@
-import { ORG_DESTINATIONS } from "./lib/org-destinations.js";
+import { ORG_DESTINATIONS, isPersonalAccount } from "./lib/org-destinations.js";
 import {
   WEBSITE_ID,
   bucketFavorites,
@@ -25,6 +25,7 @@ const MAX_FAVORITES = 5;
 const MAX_RECENT_SHOWN = 5;
 
 const ORG_ICON = `<svg class="org-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 14.25V2.75A1.75 1.75 0 0 1 3.25 1h9.5a1.75 1.75 0 0 1 1.75 1.75v11.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75V11h-3v3.25a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>`;
+const PERSON_ICON = `<svg class="org-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.005 6.005 0 0 1 3.431-5.142A3.999 3.999 0 0 1 8 1a4 4 0 0 1 2.561 7.073ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>`;
 const REPO_ICON = `<svg class="repo-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>`;
 
 // Small 12x12 glyphs for the hover-reveal org actions.
@@ -42,12 +43,14 @@ async function getState() {
   const sync = await chrome.storage.sync.get({
     orgs: [],
     favorites: [],
+    personalAccounts: [],
     trackingPaused: false,
   });
   const local = await chrome.storage.local.get({ recentRepos: [] });
   return {
     orgs: sync.orgs,
     favorites: sync.favorites,
+    personalAccounts: sync.personalAccounts,
     trackingPaused: sync.trackingPaused,
     recentRepos: local.recentRepos,
   };
@@ -91,17 +94,17 @@ function renderTrackingBar(paused, recentList) {
   recentList.classList.toggle("paused-list", paused);
 }
 
-function makeOrgRow(org) {
+function makeOrgRow(org, personal) {
   const li = document.createElement("li");
   li.className = "org-row";
 
   const btn = document.createElement("button");
   btn.className = "row-btn org-name-btn";
-  btn.innerHTML = `${ORG_ICON}<span class="row-label">${escapeHtml(org)}</span>`;
+  btn.innerHTML = `${personal ? PERSON_ICON : ORG_ICON}<span class="row-label">${escapeHtml(org)}</span>`;
   btn.title = `Open ${org} repositories`;
   btn.addEventListener("click", () => {
     track("org_opened", { via: "row" });
-    openUrl(ORG_DESTINATIONS.repos(org));
+    openUrl(ORG_DESTINATIONS.repos(org, personal));
   });
 
   const actions = document.createElement("div");
@@ -112,12 +115,12 @@ function makeOrgRow(org) {
     const actionBtn = document.createElement("button");
     actionBtn.className = "icon-only-btn";
     actionBtn.setAttribute("data-tooltip", labels[dest]);
-    actionBtn.setAttribute("aria-label", `${org} — ${labels[dest]}`);
+    actionBtn.setAttribute("aria-label", `${org} - ${labels[dest]}`);
     actionBtn.innerHTML = ACTION_ICONS[dest];
     actionBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       track("org_opened", { via: dest });
-      openUrl(ORG_DESTINATIONS[dest](org));
+      openUrl(ORG_DESTINATIONS[dest](org, personal));
     });
     actions.appendChild(actionBtn);
   });
@@ -204,7 +207,7 @@ async function toggleFavorite(repo) {
 
 async function render() {
   const state = await getState();
-  const { orgs, favorites, recentRepos, trackingPaused } = state;
+  const { orgs, favorites, personalAccounts, recentRepos, trackingPaused } = state;
   const favoriteKeys = new Set(favorites.map((f) => f.key));
 
   // Organizations
@@ -215,7 +218,9 @@ async function render() {
     orgEmptyState.hidden = false;
   } else {
     orgEmptyState.hidden = true;
-    orgs.forEach((org) => orgList.appendChild(makeOrgRow(org)));
+    orgs.forEach((org) =>
+      orgList.appendChild(makeOrgRow(org, isPersonalAccount(personalAccounts, org)))
+    );
   }
 
   // Favorites
