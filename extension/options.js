@@ -1,4 +1,5 @@
 import { ORG_SLUG_PATTERN, normalizeOrgInput } from "./lib/org-slug.js";
+import { isPersonalAccount } from "./lib/org-destinations.js";
 import { UMAMI_ORIGIN, WEBSITE_ID } from "./lib/analytics.js";
 
 const form = document.getElementById("addOrgForm");
@@ -25,6 +26,22 @@ async function getOrgs() {
   return orgs;
 }
 
+async function getPersonalAccounts() {
+  const { personalAccounts } = await chrome.storage.sync.get({ personalAccounts: [] });
+  return personalAccounts;
+}
+
+// An organization and a personal account need different URLs for their
+// Repositories and Projects pages, and only the user knows which this is.
+// Storing just the personal ones keeps the default right without writing a
+// type for every row.
+async function setAccountType(name, personal) {
+  const current = await getPersonalAccounts();
+  const others = current.filter((n) => n.toLowerCase() !== name.toLowerCase());
+  const next = personal ? [...others, name.toLowerCase()] : others;
+  return saveSync({ personalAccounts: next });
+}
+
 // Sync storage can refuse a write (per-item size, or the write rate limit).
 // Reporting it through the same error line the form already uses beats an
 // unhandled rejection that looks like nothing happened.
@@ -45,6 +62,7 @@ async function setOrgs(orgs) {
 
 async function renderOrgs() {
   const orgs = await getOrgs();
+  const personalAccounts = await getPersonalAccounts();
   orgListEl.innerHTML = "";
   emptyState.hidden = orgs.length !== 0;
 
@@ -57,6 +75,30 @@ async function renderOrgs() {
 
     const controls = document.createElement("div");
     controls.className = "controls";
+
+    // A plain select rather than a custom toggle: two named states, reachable
+    // by keyboard and announced properly by a screen reader, with no code of
+    // our own to get wrong.
+    const type = document.createElement("select");
+    type.className = "type-select";
+    type.setAttribute("aria-label", `Account type for ${org}`);
+    type.title = "Organizations and personal accounts use different GitHub URLs";
+    [
+      ["org", "Organization"],
+      ["personal", "Personal account"],
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      type.appendChild(option);
+    });
+    type.value = isPersonalAccount(personalAccounts, org) ? "personal" : "org";
+    type.addEventListener("change", async () => {
+      // Re-rendered only when the write fails, to put the select back to what
+      // is actually stored. On success it is already showing the right thing.
+      if (!(await setAccountType(org, type.value === "personal"))) renderOrgs();
+    });
+    controls.appendChild(type);
 
     const upBtn = document.createElement("button");
     upBtn.className = "icon-btn";
@@ -92,6 +134,9 @@ async function moveOrg(idx, delta) {
   if (await setOrgs(orgs)) renderOrgs();
 }
 
+// The account type is left behind in personalAccounts on purpose: re-adding a
+// name later should remember what it was, and a stale name in that list means
+// nothing to anything that reads it.
 async function removeOrg(idx) {
   const orgs = await getOrgs();
   orgs.splice(idx, 1);
