@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+- Fix the Repositories and Projects shortcuts, which opened an organization's
+  overview page instead of the page they named. They used the `?tab=` form,
+  which GitHub resolves for a personal account but redirects away from for an
+  organization, dropping the tab. They now use `/orgs/{name}/repositories` and
+  `/orgs/{name}/projects`, which is the form an organization keeps.
+- Each row in Settings now carries an account type, Organization or Personal
+  account, which is what picks between those two URL forms. Organization is the
+  default, so existing lists are unaffected. Set a row to Personal and it goes
+  back to the `?tab=` form, which is the one that works for a person, and the
+  popup marks it with a person icon instead of the organization one.
+- The description now says "favorite" rather than "favourite", so the
+  wording matches the Favorites section it describes.
+
 ## 1.0.0
 
 First public release.
