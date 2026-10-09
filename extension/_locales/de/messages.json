@@ -1,0 +1,234 @@
+{
+  "appName": {
+    "message": "Org Switcher for GitHub"
+  },
+  "appDescription": {
+    "message": "Mit einem Klick zu deinen GitHub-Organisationen und zuletzt genutzten oder favorisierten Repos. Inoffiziell, nicht von GitHub."
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "dismiss": {
+    "message": "Schließen"
+  },
+  "organizations": {
+    "message": "Organisationen"
+  },
+  "favorites": {
+    "message": "Favoriten"
+  },
+  "recentRepos": {
+    "message": "Zuletzt genutzte Repositories"
+  },
+  "popupOrgsEmpty": {
+    "message": "Noch keine Organisationen hinzugefügt. Klicke auf ⚙, um welche hinzuzufügen."
+  },
+  "popupStatsPrompt": {
+    "message": "Hilf mit, diese Erweiterung zu verbessern"
+  },
+  "trackingActive": {
+    "message": "Repos werden erfasst"
+  },
+  "trackingPaused": {
+    "message": "Erfassung pausiert"
+  },
+  "pause": {
+    "message": "Pausieren"
+  },
+  "resume": {
+    "message": "Fortsetzen"
+  },
+  "pauseTrackingLabel": {
+    "message": "Erfassung zuletzt genutzter Repositories pausieren"
+  },
+  "resumeTrackingLabel": {
+    "message": "Erfassung zuletzt genutzter Repositories fortsetzen"
+  },
+  "openOrgRepositories": {
+    "message": "Repositories von $ORG$ öffnen",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "destOverview": {
+    "message": "Übersicht"
+  },
+  "destRepositories": {
+    "message": "Repositories"
+  },
+  "destProjects": {
+    "message": "Projekte"
+  },
+  "orgActionLabel": {
+    "message": "$ORG$ - $ACTION$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      },
+      "action": {
+        "content": "$2",
+        "example": "Repositories"
+      }
+    }
+  },
+  "addToFavorites": {
+    "message": "Zu Favoriten hinzufügen"
+  },
+  "removeFromFavorites": {
+    "message": "Aus Favoriten entfernen"
+  },
+  "addRepoToFavorites": {
+    "message": "$REPO$ zu Favoriten hinzufügen",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "removeRepoFromFavorites": {
+    "message": "$REPO$ aus Favoriten entfernen",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "favoriteLimitReached": {
+    "message": "Du kannst bis zu $COUNT$ Favoriten anheften. Entferne einen Stern, um Platz zu schaffen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "errorSyncRefused": {
+    "message": "Speichern fehlgeschlagen. Der Sync-Speicher von Chrome hat den Schreibvorgang abgelehnt."
+  },
+  "optionsTitle": {
+    "message": "Org Switcher for GitHub - Einstellungen"
+  },
+  "optionsSubtitle": {
+    "message": "Füge die Organisationen hinzu, auf die du schnell zugreifen möchtest. Gib den Namen aus der GitHub-URL ein oder füge die URL selbst ein. Persönliche Konten funktionieren auch - füge deinen eigenen Benutzernamen hinzu und setze den Typ auf „Persönliches Konto“."
+  },
+  "orgInputPlaceholder": {
+    "message": "org-slug"
+  },
+  "addOrganization": {
+    "message": "Organisation hinzufügen"
+  },
+  "noOrganizationsYet": {
+    "message": "Noch keine Organisationen hinzugefügt."
+  },
+  "accountTypeLabel": {
+    "message": "Kontotyp für $ORG$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "accountTypeTitle": {
+    "message": "Organisationen und persönliche Konten verwenden unterschiedliche GitHub-URLs"
+  },
+  "accountTypeOrganization": {
+    "message": "Organisation"
+  },
+  "accountTypePersonal": {
+    "message": "Persönliches Konto"
+  },
+  "moveUp": {
+    "message": "Nach oben"
+  },
+  "moveDown": {
+    "message": "Nach unten"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "removeFavorite": {
+    "message": "Favorit entfernen"
+  },
+  "favoritesSubtitle": {
+    "message": "Favoriten werden im Popup verwaltet: Klicke auf den Stern neben einem zuletzt genutzten Repository. Hier kannst du sie auch entfernen."
+  },
+  "noFavoritesYet": {
+    "message": "Noch keine Repositories als Favorit angeheftet."
+  },
+  "recentReposSubtitle": {
+    "message": "Im Popup stehen die Repositories, die du zuletzt auf github.com geöffnet hast. Diese Liste wird aus den Adressen der geöffneten Tabs ermittelt, bleibt nur auf diesem Computer und wird nirgendwohin gesendet. Du kannst sie jederzeit über „Pausieren“ unten im Popup anhalten."
+  },
+  "clearRecentHistory": {
+    "message": "Verlauf löschen"
+  },
+  "recentHistoryCleared": {
+    "message": "Verlauf gelöscht."
+  },
+  "usageStats": {
+    "message": "Nutzungsstatistiken"
+  },
+  "sendAnonymousStats": {
+    "message": "Anonyme Nutzungsstatistiken senden"
+  },
+  "usageStatsNote": {
+    "message": "Zählt, welche Teile der Erweiterung genutzt werden, damit sie verbessert werden kann. Niemals deine Organisationsnamen, Repository-Namen oder was du besuchst. Standardmäßig aus, und du kannst es jederzeit wieder ausschalten."
+  },
+  "whatGetsSent": {
+    "message": "Was gesendet wird, wenn es aktiv ist"
+  },
+  "sentPopupOpened": {
+    "message": "Dass das Popup geöffnet wurde"
+  },
+  "sentOrgOpened": {
+    "message": "Dass eine Organisation geöffnet wurde, und über welche Schaltfläche"
+  },
+  "sentRepoOpened": {
+    "message": "Dass ein Repository geöffnet wurde, und ob aus Favoriten oder zuletzt genutzten"
+  },
+  "sentRepoStarred": {
+    "message": "Dass ein Repository mit einem Stern versehen oder der Stern entfernt wurde"
+  },
+  "sentTrackingToggled": {
+    "message": "Dass die Erfassung pausiert oder fortgesetzt wurde"
+  },
+  "sentCounts": {
+    "message": "Ungefähr wie viele Organisationen und Favoriten du hast, in Bereichen"
+  },
+  "neverSent": {
+    "message": "Niemals ein Name, eine URL oder etwas, das dich identifiziert."
+  },
+  "errorEnterSlug": {
+    "message": "Gib einen Organisationsnamen ein."
+  },
+  "errorInvalidSlug": {
+    "message": "Das sieht nicht nach einem gültigen GitHub-Organisationsnamen aus (nur Buchstaben, Zahlen und Bindestriche)."
+  },
+  "errorAlreadyInList": {
+    "message": "„$SLUG$“ steht bereits in deiner Liste.",
+    "placeholders": {
+      "slug": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "errorClearRefused": {
+    "message": "Verlauf konnte nicht gelöscht werden. Der Speicher von Chrome hat den Schreibvorgang abgelehnt."
+  },
+  "errorStatsNotConfigured": {
+    "message": "Nutzungsstatistiken sind in diesem Build nicht konfiguriert, es würde nichts gesendet."
+  },
+  "errorPermissionDeclined": {
+    "message": "Berechtigung abgelehnt, Nutzungsstatistiken bleiben aus."
+  },
+  "disclaimer": {
+    "message": "Inoffiziell. Nicht mit GitHub, Inc. verbunden, von GitHub, Inc. unterstützt oder gesponsert. GitHub ist eine Marke von GitHub, Inc."
+  }
+}

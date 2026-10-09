@@ -2,13 +2,17 @@
 
 ## 1.2.0
 
-- The extension now speaks British English and Japanese as well as US English,
-  picked up from the language Chrome is set to. Every visible string moved into
-  `_locales`, and the manifest names `en` as the default, so an unrecognised
-  language still gets English rather than nothing.
+- The extension now speaks British English, German, Spanish and Japanese as
+  well as US English, picked up from the language Chrome is set to. Every
+  visible string moved into `_locales`, and the manifest names `en` as the
+  default, so an unrecognised language still gets English rather than nothing.
 - British English differs from US English only in spelling "favourite".
   "Organization" is left alone in both, since that is GitHub's own term and
   github.com spells it that way for a reader in the UK.
+- German and Spanish do translate it, to "Organisation" and "Organización",
+  because GitHub's own German and Spanish pages do. Japanese keeps it in Latin
+  script, for the same reason. The rule is to match GitHub, not to translate
+  consistently across locales.
 
 ## 1.1.0
 

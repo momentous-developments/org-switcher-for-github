@@ -22,9 +22,11 @@ organization.
   automatically.
 - **Favorites.** Star a repo to pin it, up to five. Favorites follow your Chrome
   profile between computers.
-- **Languages.** English, British English and Japanese, chosen by Chrome from
-  the language you have set. "Organization" keeps GitHub's spelling in both
-  English locales, because github.com spells it that way too.
+- **Languages.** English, British English, German, Spanish and Japanese,
+  chosen by Chrome from the language you have set. Each locale follows
+  GitHub's own vocabulary rather than translating around it, so it is
+  "Organization" in English and Japanese, "Organisation" in German and
+  "Organización" in Spanish, matching what github.com calls them.
 
 ## Install
 

@@ -73,6 +73,22 @@ test("placeholders survive translation, in both directions", () => {
   }
 });
 
+// The Store rejects an upload over these, and the rejection names a byte count
+// rather than a locale, so it is cheaper to catch here. German ran one over.
+test("the name and description fit what the Store accepts, in every locale", () => {
+  for (const code of LOCALES) {
+    const m = locale(code);
+    assert.ok(
+      m.appName.message.length <= 45,
+      `${code}: name is ${m.appName.message.length} characters, limit is 45`
+    );
+    assert.ok(
+      m.appDescription.message.length <= 132,
+      `${code}: description is ${m.appDescription.message.length} characters, limit is 132`
+    );
+  }
+});
+
 // ------------------------------------------------------------- code vs keys
 
 const HTML = ["popup.html", "options.html"];
