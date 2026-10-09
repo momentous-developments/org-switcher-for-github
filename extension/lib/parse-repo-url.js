@@ -6,7 +6,7 @@ import { ORG_SLUG_PATTERN } from "./org-slug.js";
 // parseRepoFromUrl also shape-checks both segments below.
 //
 // Every name here was checked against the GitHub API. "git" was removed after
-// that check: it is a real organisation, and git/git is a repo people actually
+// that check: it is a real organization, and git/git is a repo people actually
 // visit. "assets", "customer-stories" and "watching" stay, because they are
 // github.com routes first and near-empty squatted accounts second.
 export const RESERVED_OWNERS = new Set([

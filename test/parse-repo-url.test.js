@@ -68,7 +68,7 @@ test("ignores github.com site routes rather than treating them as repos", () => 
   }
 });
 
-// "git" is a real organisation, and git/git is a repo people visit. It was on
+// "git" is a real organization, and git/git is a repo people visit. It was on
 // the blocklist until every entry was checked against the GitHub API.
 test("does not block real accounts whose names look like site routes", () => {
   assert.deepEqual(parseRepoFromUrl("https://github.com/git/git"), {

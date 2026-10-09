@@ -306,7 +306,7 @@ ul {
   text-decoration: underline;
 }
 
-/* Paused speaks in one colour, rather than an amber warning with a blue link
+/* Paused speaks in one color, rather than an amber warning with a blue link
    stapled to it. */
 .tracking-bar.paused,
 .tracking-bar.paused .tracking-action {
@@ -325,7 +325,7 @@ ul {
    The owner prefix is normally --text-muted, and dimming that as well stacks
    two reductions on top of each other: at 0.45 it measured 2.18:1, under even
    the 3:1 floor for interface text. While paused the whole row takes the full
-   text colour, so the dimming is one step rather than two, and everything in
+   text color, so the dimming is one step rather than two, and everything in
    the list sits at 6.25:1. */
 .repo-list.paused-list {
   opacity: 0.6;
