@@ -1,0 +1,243 @@
+{
+  "appName": {
+    "message": "Org Switcher for GitHub",
+    "description": "Extension name. A product name, so it is not translated."
+  },
+  "appDescription": {
+    "message": "Jump to any of your GitHub orgs and your recent or favourite repos in one click. Unofficial, not made by GitHub.",
+    "description": "Store summary and the line Chrome shows in its extension manager. 132 character limit."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "organizations": {
+    "message": "Organizations",
+    "description": "Section heading. GitHub's own term for the account kind, so it keeps GitHub's spelling in every English locale."
+  },
+  "favorites": {
+    "message": "Favourites",
+    "description": "Section heading. This extension's own feature, not a GitHub one, so it may follow local spelling."
+  },
+  "recentRepos": {
+    "message": "Recent repos"
+  },
+  "popupOrgsEmpty": {
+    "message": "No organizations added yet. Click ⚙ to add some.",
+    "description": "Empty state in the popup. The gear matches the glyph on the settings button."
+  },
+  "popupStatsPrompt": {
+    "message": "Help improve this extension"
+  },
+  "trackingActive": {
+    "message": "Tracking recent repos"
+  },
+  "trackingPaused": {
+    "message": "Tracking paused"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "pauseTrackingLabel": {
+    "message": "Pause tracking recent repos",
+    "description": "Accessible name for the Pause button, which on its own would announce as just \"Pause\"."
+  },
+  "resumeTrackingLabel": {
+    "message": "Resume tracking recent repos"
+  },
+  "openOrgRepositories": {
+    "message": "Open $ORG$ repositories",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "destOverview": {
+    "message": "Overview"
+  },
+  "destRepositories": {
+    "message": "Repositories"
+  },
+  "destProjects": {
+    "message": "Projects"
+  },
+  "orgActionLabel": {
+    "message": "$ORG$ - $ACTION$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      },
+      "action": {
+        "content": "$2",
+        "example": "Repositories"
+      }
+    },
+    "description": "Accessible name for an org shortcut button, e.g. \"nasa - Repositories\"."
+  },
+  "addToFavorites": {
+    "message": "Add to favourites"
+  },
+  "removeFromFavorites": {
+    "message": "Remove from favourites"
+  },
+  "addRepoToFavorites": {
+    "message": "Add $REPO$ to favourites",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "removeRepoFromFavorites": {
+    "message": "Remove $REPO$ from favourites",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "favoriteLimitReached": {
+    "message": "You can pin up to $COUNT$ favourites. Unstar one to make room.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "errorSyncRefused": {
+    "message": "Couldn't save that. Chrome's sync storage refused the write."
+  },
+  "optionsTitle": {
+    "message": "Org Switcher for GitHub - Settings",
+    "description": "Browser tab title for the settings page."
+  },
+  "optionsSubtitle": {
+    "message": "Add the organizations you want quick access to. Enter the name from its GitHub URL, or paste the URL itself. Personal accounts work too - add your own username and set its type to Personal."
+  },
+  "orgInputPlaceholder": {
+    "message": "org-slug",
+    "description": "Placeholder in the add-organization field. Refers to the name in a GitHub URL."
+  },
+  "addOrganization": {
+    "message": "Add organization"
+  },
+  "noOrganizationsYet": {
+    "message": "No organizations added yet."
+  },
+  "accountTypeLabel": {
+    "message": "Account type for $ORG$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "accountTypeTitle": {
+    "message": "Organizations and personal accounts use different GitHub URLs"
+  },
+  "accountTypeOrganization": {
+    "message": "Organization"
+  },
+  "accountTypePersonal": {
+    "message": "Personal account"
+  },
+  "moveUp": {
+    "message": "Move up"
+  },
+  "moveDown": {
+    "message": "Move down"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeFavorite": {
+    "message": "Remove favourite"
+  },
+  "favoritesSubtitle": {
+    "message": "Managed from the popup by clicking the star next to a recent repo. You can remove them here too."
+  },
+  "noFavoritesYet": {
+    "message": "No favourite repos pinned yet."
+  },
+  "recentReposSubtitle": {
+    "message": "The popup lists repos you have opened on github.com recently. That list is worked out from the address of tabs you open, is stored only on this computer, and is never sent anywhere. Pause it any time with the Pause link at the bottom of the popup."
+  },
+  "clearRecentHistory": {
+    "message": "Clear recent history"
+  },
+  "recentHistoryCleared": {
+    "message": "Recent history cleared."
+  },
+  "usageStats": {
+    "message": "Usage stats"
+  },
+  "sendAnonymousStats": {
+    "message": "Send anonymous usage stats"
+  },
+  "usageStatsNote": {
+    "message": "Counts which parts of the extension get used, so it can be improved. Never your organization names, repo names, or anything you visit. Off unless you turn it on, and you can turn it off again whenever you like."
+  },
+  "whatGetsSent": {
+    "message": "What gets sent when it's on"
+  },
+  "sentPopupOpened": {
+    "message": "That the popup was opened"
+  },
+  "sentOrgOpened": {
+    "message": "That an organization was opened, and from which button"
+  },
+  "sentRepoOpened": {
+    "message": "That a repo was opened, and whether from favourites or recents"
+  },
+  "sentRepoStarred": {
+    "message": "That a repo was starred or unstarred"
+  },
+  "sentTrackingToggled": {
+    "message": "That tracking was paused or resumed"
+  },
+  "sentCounts": {
+    "message": "Roughly how many organizations and favourites you have, in bands"
+  },
+  "neverSent": {
+    "message": "Never a name, a URL, or anything identifying you."
+  },
+  "errorEnterSlug": {
+    "message": "Enter an organization slug."
+  },
+  "errorInvalidSlug": {
+    "message": "That doesn't look like a valid GitHub org slug (letters, numbers, hyphens only)."
+  },
+  "errorAlreadyInList": {
+    "message": "\"$SLUG$\" is already in your list.",
+    "placeholders": {
+      "slug": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "errorClearRefused": {
+    "message": "Couldn't clear the history. Chrome's storage refused the write."
+  },
+  "errorStatsNotConfigured": {
+    "message": "Usage stats are not configured in this build, so nothing would be sent."
+  },
+  "errorPermissionDeclined": {
+    "message": "Permission declined, so usage stats stay off."
+  },
+  "disclaimer": {
+    "message": "Unofficial. Not affiliated with, endorsed by, or sponsored by GitHub, Inc. GitHub is a trademark of GitHub, Inc."
+  }
+}

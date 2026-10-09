@@ -1,4 +1,5 @@
 import { ORG_DESTINATIONS, isPersonalAccount } from "./lib/org-destinations.js";
+import { localizeDocument, t } from "./lib/i18n.js";
 import {
   WEBSITE_ID,
   bucketFavorites,
@@ -66,7 +67,7 @@ async function saveSync(values) {
   } catch (err) {
     console.error("Could not save to Chrome sync storage", err);
     track("sync_write_failed");
-    showMessage("Couldn't save that. Chrome's sync storage refused the write.");
+    showMessage(t("errorSyncRefused"));
     return false;
   }
 }
@@ -85,11 +86,11 @@ function renderTrackingBar(paused, recentList) {
   const action = document.getElementById("trackingToggle");
 
   bar.classList.toggle("paused", paused);
-  label.textContent = paused ? "Tracking paused" : "Tracking recent repos";
-  action.textContent = paused ? "Resume" : "Pause";
+  label.textContent = t(paused ? "trackingPaused" : "trackingActive");
+  action.textContent = t(paused ? "resume" : "pause");
   action.setAttribute(
     "aria-label",
-    paused ? "Resume tracking recent repos" : "Pause tracking recent repos"
+    t(paused ? "resumeTrackingLabel" : "pauseTrackingLabel")
   );
   recentList.classList.toggle("paused-list", paused);
 }
@@ -101,7 +102,7 @@ function makeOrgRow(org, personal) {
   const btn = document.createElement("button");
   btn.className = "row-btn org-name-btn";
   btn.innerHTML = `${personal ? PERSON_ICON : ORG_ICON}<span class="row-label">${escapeHtml(org)}</span>`;
-  btn.title = `Open ${org} repositories`;
+  btn.title = t("openOrgRepositories", org);
   btn.addEventListener("click", () => {
     track("org_opened", { via: "row" });
     openUrl(ORG_DESTINATIONS.repos(org, personal));
@@ -110,12 +111,16 @@ function makeOrgRow(org, personal) {
   const actions = document.createElement("div");
   actions.className = "org-actions";
 
-  const labels = { overview: "Overview", repos: "Repositories", projects: "Projects" };
+  const labels = {
+    overview: t("destOverview"),
+    repos: t("destRepositories"),
+    projects: t("destProjects"),
+  };
   ["overview", "repos", "projects"].forEach((dest) => {
     const actionBtn = document.createElement("button");
     actionBtn.className = "icon-only-btn";
     actionBtn.setAttribute("data-tooltip", labels[dest]);
-    actionBtn.setAttribute("aria-label", `${org} - ${labels[dest]}`);
+    actionBtn.setAttribute("aria-label", t("orgActionLabel", org, labels[dest]));
     actionBtn.innerHTML = ACTION_ICONS[dest];
     actionBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -147,10 +152,11 @@ function makeRepoRow(repo, isFavorite, onToggleStar) {
   star.className = "star-btn" + (isFavorite ? " active" : "");
   // The button's only content is a star glyph, which a screen reader announces
   // as "black star" / "white star", so it needs a name of its own.
+  const full = `${repo.owner}/${repo.repo}`;
   const starLabel = isFavorite
-    ? `Remove ${repo.owner}/${repo.repo} from favorites`
-    : `Add ${repo.owner}/${repo.repo} to favorites`;
-  star.title = isFavorite ? "Remove from favorites" : "Add to favorites";
+    ? t("removeRepoFromFavorites", full)
+    : t("addRepoToFavorites", full);
+  star.title = t(isFavorite ? "removeFromFavorites" : "addToFavorites");
   star.setAttribute("aria-label", starLabel);
   star.textContent = isFavorite ? "★" : "☆";
   star.addEventListener("click", (e) => {
@@ -192,9 +198,7 @@ async function toggleFavorite(repo) {
   } else {
     if (favorites.length >= MAX_FAVORITES) {
       track("favorite_limit_hit");
-      showMessage(
-        `You can pin up to ${MAX_FAVORITES} favorites. Unstar one to make room.`
-      );
+      showMessage(t("favoriteLimitReached", MAX_FAVORITES));
       return;
     }
     next = [...favorites, repo];
@@ -313,6 +317,7 @@ document.getElementById("statsPromptGo").addEventListener("click", async () => {
 document.getElementById("statsPromptDismiss").addEventListener("click", settlePrompt);
 
 async function start() {
+  localizeDocument();
   const state = await render();
   reportOpen(state);
   await maybeOfferStats();

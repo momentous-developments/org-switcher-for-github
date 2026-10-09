@@ -1,5 +1,6 @@
 import { ORG_SLUG_PATTERN, normalizeOrgInput } from "./lib/org-slug.js";
 import { isPersonalAccount } from "./lib/org-destinations.js";
+import { localizeDocument, t } from "./lib/i18n.js";
 import { UMAMI_ORIGIN, WEBSITE_ID } from "./lib/analytics.js";
 
 const form = document.getElementById("addOrgForm");
@@ -51,7 +52,7 @@ async function saveSync(values) {
     return true;
   } catch (err) {
     console.error("Could not save to Chrome sync storage", err);
-    showError("Couldn't save that. Chrome's sync storage refused the write.");
+    showError(t("errorSyncRefused"));
     return false;
   }
 }
@@ -81,11 +82,11 @@ async function renderOrgs() {
     // our own to get wrong.
     const type = document.createElement("select");
     type.className = "type-select";
-    type.setAttribute("aria-label", `Account type for ${org}`);
-    type.title = "Organizations and personal accounts use different GitHub URLs";
+    type.setAttribute("aria-label", t("accountTypeLabel", org));
+    type.title = t("accountTypeTitle");
     [
-      ["org", "Organization"],
-      ["personal", "Personal account"],
+      ["org", t("accountTypeOrganization")],
+      ["personal", t("accountTypePersonal")],
     ].forEach(([value, label]) => {
       const option = document.createElement("option");
       option.value = value;
@@ -103,21 +104,21 @@ async function renderOrgs() {
     const upBtn = document.createElement("button");
     upBtn.className = "icon-btn";
     upBtn.textContent = "↑";
-    upBtn.title = "Move up";
+    upBtn.title = t("moveUp");
     upBtn.disabled = idx === 0;
     upBtn.addEventListener("click", () => moveOrg(idx, -1));
 
     const downBtn = document.createElement("button");
     downBtn.className = "icon-btn";
     downBtn.textContent = "↓";
-    downBtn.title = "Move down";
+    downBtn.title = t("moveDown");
     downBtn.disabled = idx === orgs.length - 1;
     downBtn.addEventListener("click", () => moveOrg(idx, 1));
 
     const removeBtn = document.createElement("button");
     removeBtn.className = "icon-btn remove-btn";
     removeBtn.textContent = "✕";
-    removeBtn.title = "Remove";
+    removeBtn.title = t("remove");
     removeBtn.addEventListener("click", () => removeOrg(idx));
 
     controls.append(upBtn, downBtn, removeBtn);
@@ -150,17 +151,17 @@ form.addEventListener("submit", async (e) => {
   const slug = normalizeOrgInput(input.value);
 
   if (!slug) {
-    showError("Enter an organization slug.");
+    showError(t("errorEnterSlug"));
     return;
   }
   if (!ORG_SLUG_PATTERN.test(slug)) {
-    showError("That doesn't look like a valid GitHub org slug (letters, numbers, hyphens only).");
+    showError(t("errorInvalidSlug"));
     return;
   }
 
   const orgs = await getOrgs();
   if (orgs.some((o) => o.toLowerCase() === slug.toLowerCase())) {
-    showError(`"${slug}" is already in your list.`);
+    showError(t("errorAlreadyInList", slug));
     return;
   }
 
@@ -188,7 +189,7 @@ async function renderFavorites() {
     const removeBtn = document.createElement("button");
     removeBtn.className = "icon-btn remove-btn";
     removeBtn.textContent = "✕";
-    removeBtn.title = "Remove favorite";
+    removeBtn.title = t("removeFavorite");
     removeBtn.addEventListener("click", async () => {
       const { favorites: current } = await chrome.storage.sync.get({ favorites: [] });
       const kept = current.filter((f) => f.key !== repo.key);
@@ -206,7 +207,7 @@ clearHistoryBtn.addEventListener("click", async () => {
     await chrome.storage.local.set({ recentRepos: [] });
   } catch (err) {
     console.error("Could not clear the recent list", err);
-    showError("Couldn't clear the history. Chrome's storage refused the write.");
+    showError(t("errorClearRefused"));
     return;
   }
   clearedMsg.hidden = false;
@@ -256,7 +257,7 @@ statsToggle.addEventListener("change", async () => {
 
   if (!WEBSITE_ID) {
     statsToggle.checked = false;
-    showStatsError("Usage stats are not configured in this build, so nothing would be sent.");
+    showStatsError(t("errorStatsNotConfigured"));
     return;
   }
 
@@ -271,7 +272,7 @@ statsToggle.addEventListener("change", async () => {
 
   if (!granted) {
     statsToggle.checked = false;
-    showStatsError("Permission declined, so usage stats stay off.");
+    showStatsError(t("errorPermissionDeclined"));
     return;
   }
 
@@ -290,6 +291,7 @@ function highlightIfRequested() {
   setTimeout(() => statsSection.classList.remove("lit"), 1200);
 }
 
+localizeDocument();
 renderOrgs();
 renderFavorites();
 renderStats().then(highlightIfRequested);

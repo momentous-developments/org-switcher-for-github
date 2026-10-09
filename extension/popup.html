@@ -2,33 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Org Switcher for GitHub</title>
+  <title data-i18n="appName">Org Switcher for GitHub</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <header>
-    <span class="title">Org Switcher for GitHub</span>
-    <button id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+    <span class="title" data-i18n="appName">Org Switcher for GitHub</span>
+    <button id="settingsBtn" title="Settings" aria-label="Settings"
+            data-i18n-title="settings" data-i18n-label="settings">⚙</button>
   </header>
 
   <main>
     <p id="popupMessage" class="popup-message" role="status" hidden></p>
 
     <section id="orgsSection">
-      <h2>Organizations</h2>
+      <h2 data-i18n="organizations">Organizations</h2>
       <ul id="orgList" class="org-list"></ul>
-      <p id="orgEmptyState" class="empty-state" hidden>
+      <p id="orgEmptyState" class="empty-state" data-i18n="popupOrgsEmpty" hidden>
         No organizations added yet. Click ⚙ to add some.
       </p>
     </section>
 
     <section id="favoritesSection" hidden>
-      <h2>Favorites</h2>
+      <h2 data-i18n="favorites">Favorites</h2>
       <ul id="favoriteList" class="repo-list"></ul>
     </section>
 
     <section id="recentSection" hidden>
-      <h2>Recent repos</h2>
+      <h2 data-i18n="recentRepos">Recent repos</h2>
       <ul id="recentList" class="repo-list"></ul>
     </section>
   </main>
@@ -36,17 +37,17 @@
   <div class="footer">
     <div id="statsPrompt" class="ask-strip" hidden>
       <span class="ask-rule"></span>
-      <span class="ask-text">Help improve this extension</span>
-      <button id="statsPromptGo" class="ask-go" type="button">Settings</button>
-      <button id="statsPromptDismiss" class="ask-x" type="button" aria-label="Dismiss">&times;</button>
+      <span class="ask-text" data-i18n="popupStatsPrompt">Help improve this extension</span>
+      <button id="statsPromptGo" class="ask-go" type="button" data-i18n="settings">Settings</button>
+      <button id="statsPromptDismiss" class="ask-x" type="button" aria-label="Dismiss" data-i18n-label="dismiss">&times;</button>
     </div>
 
     <div id="trackingBar" class="tracking-bar">
       <span class="tracking-state">
         <span class="tracking-dot"></span>
-        <span id="trackingLabel">Tracking recent repos</span>
+        <span id="trackingLabel" data-i18n="trackingActive">Tracking recent repos</span>
       </span>
-      <button id="trackingToggle" class="tracking-action" type="button">Pause</button>
+      <button id="trackingToggle" class="tracking-action" type="button" data-i18n="pause">Pause</button>
     </div>
   </div>
 
