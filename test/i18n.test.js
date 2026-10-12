@@ -1,7 +1,7 @@
 // A missing or misspelled message key is invisible until someone switches
 // their browser to that language, which nobody on this project does by
-// accident. These tests are the substitute for that: they hold the three
-// catalogues to the same shape, and hold the code to keys that exist.
+// accident. These tests are the substitute for that: they hold every
+// catalogue to the same shape, and hold the code to keys that exist.
 
 import test from "node:test";
 import assert from "node:assert/strict";
