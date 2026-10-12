@@ -14,3 +14,5 @@ node_modules/
 
 # Store listing assets are built from screenshots, not source
 store-assets/
+store-listing.html
+carousel-draft.html
