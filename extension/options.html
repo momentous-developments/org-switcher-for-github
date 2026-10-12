@@ -45,6 +45,33 @@
 
     <hr />
 
+    <h2 data-i18n="moveSetup">Move your setup to another Chrome profile</h2>
+    <p class="subtitle" data-i18n="moveSetupSubtitle">Chrome keeps extension settings separately for each profile, so a second profile starts out empty. Copy your setup here, then paste it into Settings in the other profile. It stays on your clipboard - nothing is sent anywhere.</p>
+
+    <div class="button-row">
+      <button type="button" id="copySetupBtn" class="secondary-btn" data-i18n="copySetup">Copy my setup</button>
+      <span id="copiedMsg" class="hint" data-i18n="setupCopied" hidden>Copied.</span>
+    </div>
+    <textarea id="setupOut" class="setup-box" rows="4" readonly spellcheck="false" hidden></textarea>
+
+    <label class="setup-label" for="setupIn" data-i18n="pasteSetupLabel">Or paste a setup copied from another profile</label>
+    <textarea
+      id="setupIn"
+      class="setup-box"
+      rows="2"
+      spellcheck="false"
+      autocomplete="off"
+      placeholder="osg1:..."
+      data-i18n-placeholder="setupInPlaceholder"
+    ></textarea>
+    <div class="button-row">
+      <button type="button" id="applySetupBtn" class="secondary-btn" data-i18n="applySetup">Add it to this profile</button>
+      <span id="setupMsg" class="hint" hidden></span>
+    </div>
+    <p id="setupError" class="error" hidden></p>
+
+    <hr />
+
     <section id="usage-stats" class="stats">
       <h2 data-i18n="usageStats">Usage stats</h2>
 

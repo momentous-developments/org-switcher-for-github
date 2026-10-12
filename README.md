@@ -22,6 +22,10 @@ organization.
   automatically.
 - **Favorites.** Star a repo to pin it, up to five. Favorites follow your Chrome
   profile between computers.
+- **Moving between profiles.** Chrome keeps extension settings separately for
+  each profile, so a second profile starts out empty. Settings can copy your
+  organizations and favorites to the clipboard as one line of text, and add
+  them to another profile when you paste it in there.
 - **Languages.** English, British English, German, Spanish and Japanese,
   chosen by Chrome from the language you have set. Each locale follows
   GitHub's own vocabulary rather than translating around it, so it is
@@ -84,7 +88,8 @@ node --test    # runs the tests
 
 The tests cover the logic where a bug would otherwise be invisible: whether a
 URL is a repository page, whether an organization slug is valid, where an
-organization row points, what the service worker records, when the usage-stats
+organization row points, what the service worker records, what a setup string
+carries between profiles and what it refuses to carry, when the usage-stats
 prompt appears, and exactly what a usage event may contain. Everything else is
 DOM rendering, checked by loading the extension and using it.
 

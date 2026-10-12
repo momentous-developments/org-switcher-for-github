@@ -7,6 +7,7 @@ import {
   todayStamp,
 } from "./lib/analytics.js";
 import { recordDay, settle, shouldShowPrompt } from "./lib/prompt-schedule.js";
+import { MAX_FAVORITES } from "./lib/favorites.js";
 
 // Events are handed to the service worker rather than sent from here. Clicking
 // a row opens a tab, which closes the popup and would cancel a fetch started
@@ -22,7 +23,6 @@ function track(name, props) {
   }
 }
 
-const MAX_FAVORITES = 5;
 const MAX_RECENT_SHOWN = 5;
 
 const ORG_ICON = `<svg class="org-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 14.25V2.75A1.75 1.75 0 0 1 3.25 1h9.5a1.75 1.75 0 0 1 1.75 1.75v11.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75V11h-3v3.25a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>`;

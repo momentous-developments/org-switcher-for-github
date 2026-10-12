@@ -210,6 +210,44 @@ hr {
   font-size: 12px;
 }
 
+/* Moving a setup between profiles. Both boxes are monospace because the string
+   is a token to be taken whole rather than prose, and a proportional font
+   makes a half-selected paste harder to notice. */
+.setup-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 22px 0 0;
+}
+
+.setup-box {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  resize: vertical;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.setup-box:focus {
+  outline: 1px solid var(--accent);
+}
+
+/* The shared secondary button goes red on hover, which is right for Clear
+   recent history and wrong for these two, since neither throws anything away. */
+#copySetupBtn:hover,
+#applySetupBtn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
 .disclaimer {
   color: var(--text-muted);
   font-size: 12px;

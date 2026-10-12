@@ -171,6 +171,65 @@
   "recentHistoryCleared": {
     "message": "最近の履歴を消去しました。"
   },
+  "moveSetup": {
+    "message": "設定を別の Chrome プロファイルに移す"
+  },
+  "moveSetupSubtitle": {
+    "message": "Chrome は拡張機能の設定をプロファイルごとに分けて保存するため、2 つ目のプロファイルは空の状態から始まります。ここで設定をコピーし、別のプロファイルの設定ページに貼り付けてください。内容はクリップボードに入るだけで、外部に送信されることはありません。"
+  },
+  "copySetup": {
+    "message": "設定をコピー"
+  },
+  "setupCopied": {
+    "message": "コピーしました。"
+  },
+  "pasteSetupLabel": {
+    "message": "別のプロファイルでコピーした設定を貼り付けます"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:...",
+    "description": "The literal prefix a setup string starts with. Not translated."
+  },
+  "applySetup": {
+    "message": "このプロファイルに追加"
+  },
+  "setupApplied": {
+    "message": "Organization を $ORGS$ 件、お気に入りを $FAVORITES$ 件追加しました。",
+    "description": "Shown after a pasted setup is applied. $1 is a count of organizations, $2 of favorites.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "この設定の内容は、すべてこのプロファイルに登録済みです。"
+  },
+  "setupFavoritesSkipped": {
+    "message": "お気に入りは $LIMIT$ 件までのため、$COUNT$ 件は追加されませんでした。",
+    "description": "$1 is how many favorites did not fit, $2 is the limit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "これはこの拡張機能の設定ではないようです。「osg1:」で始まる必要があります。"
+  },
+  "errorSetupEmpty": {
+    "message": "この設定には追加できるものがありません。"
+  },
   "usageStats": {
     "message": "利用状況の統計"
   },

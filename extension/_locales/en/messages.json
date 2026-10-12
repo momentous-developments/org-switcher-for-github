@@ -180,6 +180,65 @@
   "recentHistoryCleared": {
     "message": "Recent history cleared."
   },
+  "moveSetup": {
+    "message": "Move your setup to another Chrome profile"
+  },
+  "moveSetupSubtitle": {
+    "message": "Chrome keeps extension settings separately for each profile, so a second profile starts out empty. Copy your setup here, then paste it into Settings in the other profile. It stays on your clipboard - nothing is sent anywhere."
+  },
+  "copySetup": {
+    "message": "Copy my setup"
+  },
+  "setupCopied": {
+    "message": "Copied."
+  },
+  "pasteSetupLabel": {
+    "message": "Or paste a setup copied from another profile"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:...",
+    "description": "The literal prefix a setup string starts with. Not translated."
+  },
+  "applySetup": {
+    "message": "Add it to this profile"
+  },
+  "setupApplied": {
+    "message": "Added $ORGS$ organizations and $FAVORITES$ favorites.",
+    "description": "Shown after a pasted setup is applied. $1 is a count of organizations, $2 of favorites.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "Everything in that setup is already in this profile."
+  },
+  "setupFavoritesSkipped": {
+    "message": "$COUNT$ favorites did not fit the limit of $LIMIT$.",
+    "description": "$1 is how many favorites did not fit, $2 is the limit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "That doesn't look like a setup from this extension. It should start with \"osg1:\"."
+  },
+  "errorSetupEmpty": {
+    "message": "That setup has nothing in it to add."
+  },
   "usageStats": {
     "message": "Usage stats"
   },

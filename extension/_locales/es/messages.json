@@ -171,6 +171,65 @@
   "recentHistoryCleared": {
     "message": "Historial reciente borrado."
   },
+  "moveSetup": {
+    "message": "Lleva tu configuración a otro perfil de Chrome"
+  },
+  "moveSetupSubtitle": {
+    "message": "Chrome guarda los ajustes de las extensiones por separado en cada perfil, así que un segundo perfil empieza vacío. Copia aquí tu configuración y pégala en los ajustes del otro perfil. Se queda en tu portapapeles: no se envía a ningún sitio."
+  },
+  "copySetup": {
+    "message": "Copiar mi configuración"
+  },
+  "setupCopied": {
+    "message": "Copiado."
+  },
+  "pasteSetupLabel": {
+    "message": "O pega una configuración copiada de otro perfil"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:...",
+    "description": "The literal prefix a setup string starts with. Not translated."
+  },
+  "applySetup": {
+    "message": "Añadirla a este perfil"
+  },
+  "setupApplied": {
+    "message": "Se han añadido $ORGS$ organizaciones y $FAVORITES$ favoritos.",
+    "description": "Shown after a pasted setup is applied. $1 is a count of organizations, $2 of favorites.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "Todo lo que hay en esa configuración ya está en este perfil."
+  },
+  "setupFavoritesSkipped": {
+    "message": "$COUNT$ favoritos no han entrado en el límite de $LIMIT$.",
+    "description": "$1 is how many favorites did not fit, $2 is the limit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "Eso no parece una configuración de esta extensión. Debería empezar por «osg1:»."
+  },
+  "errorSetupEmpty": {
+    "message": "Esa configuración no tiene nada que añadir."
+  },
   "usageStats": {
     "message": "Estadísticas de uso"
   },

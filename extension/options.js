@@ -2,6 +2,8 @@ import { ORG_SLUG_PATTERN, normalizeOrgInput } from "./lib/org-slug.js";
 import { isPersonalAccount } from "./lib/org-destinations.js";
 import { localizeDocument, t } from "./lib/i18n.js";
 import { UMAMI_ORIGIN, WEBSITE_ID } from "./lib/analytics.js";
+import { decodeSetup, encodeSetup, mergeSetup } from "./lib/config-transfer.js";
+import { MAX_FAVORITES } from "./lib/favorites.js";
 
 const form = document.getElementById("addOrgForm");
 const input = document.getElementById("orgInput");
@@ -214,6 +216,103 @@ clearHistoryBtn.addEventListener("click", async () => {
   setTimeout(() => {
     clearedMsg.hidden = true;
   }, 2500);
+});
+
+// ------------------------------------------------ moving a setup between profiles
+
+const copySetupBtn = document.getElementById("copySetupBtn");
+const copiedMsg = document.getElementById("copiedMsg");
+const setupOut = document.getElementById("setupOut");
+const setupIn = document.getElementById("setupIn");
+const applySetupBtn = document.getElementById("applySetupBtn");
+const setupMsg = document.getElementById("setupMsg");
+const setupError = document.getElementById("setupError");
+
+const SETUP_KEYS = { orgs: [], personalAccounts: [], favorites: [] };
+
+function showSetupError(msg) {
+  setupError.textContent = msg;
+  setupError.hidden = false;
+}
+
+function showSetupMessage(msg) {
+  setupMsg.textContent = msg;
+  setupMsg.hidden = false;
+}
+
+function clearSetupFeedback() {
+  setupError.hidden = true;
+  setupMsg.hidden = true;
+}
+
+copySetupBtn.addEventListener("click", async () => {
+  clearSetupFeedback();
+  const text = encodeSetup(await chrome.storage.sync.get(SETUP_KEYS));
+
+  // The box is opened and selected whether or not the clipboard write lands,
+  // because that is the fallback: if Chrome refuses the write there is still
+  // something on screen to copy by hand. "Copied." is shown only on success,
+  // so it never claims something that did not happen.
+  setupOut.value = text;
+  setupOut.hidden = false;
+  setupOut.select();
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    console.error("Could not write the setup to the clipboard", err);
+    return;
+  }
+  copiedMsg.hidden = false;
+  setTimeout(() => {
+    copiedMsg.hidden = true;
+  }, 2500);
+});
+
+applySetupBtn.addEventListener("click", async () => {
+  clearSetupFeedback();
+
+  const decoded = decodeSetup(setupIn.value);
+  if (!decoded.ok) {
+    showSetupError(
+      decoded.code === "empty" ? t("errorSetupEmpty") : t("errorSetupFormat")
+    );
+    return;
+  }
+
+  const current = await chrome.storage.sync.get(SETUP_KEYS);
+  const merged = mergeSetup(current, decoded.setup, MAX_FAVORITES);
+
+  const skipped =
+    merged.skippedFavorites > 0
+      ? " " + t("setupFavoritesSkipped", merged.skippedFavorites, MAX_FAVORITES)
+      : "";
+
+  // Nothing new means no write at all. A sync write that changes nothing still
+  // counts against the write quota, and "already here" is a different thing to
+  // tell the user than "added".
+  if (merged.addedOrgs === 0 && merged.addedFavorites === 0) {
+    showSetupMessage(t("setupNothingNew") + skipped);
+    return;
+  }
+
+  // Reported here rather than through saveSync, which writes to the error line
+  // beside the Add form at the top of the page. A failure belongs next to the
+  // button that caused it, not off-screen above it.
+  try {
+    await chrome.storage.sync.set(merged.setup);
+  } catch (err) {
+    console.error("Could not save to Chrome sync storage", err);
+    showSetupError(t("errorSyncRefused"));
+    return;
+  }
+
+  setupIn.value = "";
+  renderOrgs();
+  renderFavorites();
+  showSetupMessage(
+    t("setupApplied", merged.addedOrgs, merged.addedFavorites) + skipped
+  );
 });
 
 // ---------------------------------------------------------------- usage stats

@@ -171,6 +171,65 @@
   "recentHistoryCleared": {
     "message": "Verlauf gelöscht."
   },
+  "moveSetup": {
+    "message": "Deine Einrichtung in ein anderes Chrome-Profil übertragen"
+  },
+  "moveSetupSubtitle": {
+    "message": "Chrome speichert die Einstellungen von Erweiterungen für jedes Profil getrennt, deshalb beginnt ein zweites Profil leer. Kopiere hier deine Einrichtung und füge sie in den Einstellungen des anderen Profils ein. Sie bleibt in deiner Zwischenablage - gesendet wird nichts."
+  },
+  "copySetup": {
+    "message": "Einrichtung kopieren"
+  },
+  "setupCopied": {
+    "message": "Kopiert."
+  },
+  "pasteSetupLabel": {
+    "message": "Oder füge eine Einrichtung aus einem anderen Profil ein"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:...",
+    "description": "The literal prefix a setup string starts with. Not translated."
+  },
+  "applySetup": {
+    "message": "Zu diesem Profil hinzufügen"
+  },
+  "setupApplied": {
+    "message": "$ORGS$ Organisationen und $FAVORITES$ Favoriten hinzugefügt.",
+    "description": "Shown after a pasted setup is applied. $1 is a count of organizations, $2 of favorites.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "Alles aus dieser Einrichtung ist in diesem Profil schon vorhanden."
+  },
+  "setupFavoritesSkipped": {
+    "message": "$COUNT$ Favoriten haben nicht in das Limit von $LIMIT$ gepasst.",
+    "description": "$1 is how many favorites did not fit, $2 is the limit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "Das sieht nicht nach einer Einrichtung dieser Erweiterung aus. Sie sollte mit „osg1:“ beginnen."
+  },
+  "errorSetupEmpty": {
+    "message": "In dieser Einrichtung ist nichts zum Hinzufügen."
+  },
   "usageStats": {
     "message": "Nutzungsstatistiken"
   },

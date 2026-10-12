@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+- Settings can now move your setup to another Chrome profile. Chrome keeps
+  extension settings separately for each profile, so a second profile starts
+  out empty. The new section copies your organizations and favorites to the
+  clipboard as a single line of text, and merges them in when you paste it
+  into Settings in the other profile. The line never leaves your clipboard,
+  and the extension still makes no network requests of its own.
+- A pasted setup adds to the profile rather than replacing it. Organizations
+  already there are left alone, matched without regard to case, and favorites
+  stop at the usual limit of five, with anything that did not fit reported
+  rather than dropped quietly.
+
 ## 1.2.0
 
 - The extension now speaks British English, German, Spanish and Japanese as
