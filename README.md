@@ -22,6 +22,11 @@ organization.
   automatically.
 - **Favorites.** Star a repo to pin it, up to five. Favorites follow your Chrome
   profile between computers.
+- **Jump to a number.** Type an issue, pull request or project number into
+  the field at the top of the popup and every repo in your lists offers it,
+  with the repo in your current tab first, so the number and Enter is usually
+  enough. Organizations offer their project with that number. For a repo
+  outside your lists, type it the way GitHub writes it: `owner/repo#123`.
 - **Moving between profiles.** Chrome keeps extension settings separately for
   each profile, so a second profile starts out empty. Settings can copy your
   organizations and favorites to the clipboard as one line of text, and add
@@ -68,9 +73,11 @@ It stores three things, all of them yours:
 | Up to 15 recent repos | `storage.local` | No |
 
 The recent list is built by reading the address of github.com tabs as they
-finish loading, and keeping the ones that look like a repository page. That is
-the only reason the extension asks for permission on `github.com`, and it is why
-it asks for that rather than the much broader `tabs` permission, which would
+finish loading, and keeping the ones that look like a repository page. The
+popup also reads the address of the GitHub tab you are on, so a typed number can
+go to that repo first, and keeps nothing from it. Those are the only two reasons
+the extension asks for permission on `github.com`, and they are why it asks for
+that rather than the much broader `tabs` permission, which would
 expose the address of every tab you open anywhere. It never reads page content.
 
 You can pause tracking from the popup itself, and clear the history from the

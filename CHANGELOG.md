@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- A number field at the top of the popup goes straight to an issue, pull
+  request or project. Type a number and every repo in your favorites and
+  recents offers it, with the repo in the current tab first and selected, so
+  the number and Enter covers the usual case. The arrow keys pick another.
+  Organizations offer their project with that number, using the `/orgs/` or
+  `/users/` address according to the account type set in Settings.
+- `owner/repo#123`, GitHub's own way of writing a reference, reaches a repo
+  that is in none of your lists.
+- Numbers open `/issues/{n}`, which GitHub redirects to the pull request or
+  discussion when that is what the number is. The extension still makes no
+  request to GitHub of its own.
+
 ## 1.3.0
 
 - Settings can now move your setup to another Chrome profile. Chrome keeps

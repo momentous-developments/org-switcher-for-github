@@ -12,8 +12,23 @@
             data-i18n-title="settings" data-i18n-label="settings">⚙</button>
   </header>
 
+  <div class="jump">
+    <label class="jump-field">
+      <span id="jumpHash" class="jump-hash" aria-hidden="true">#</span>
+      <input id="jumpInput" type="text" autocomplete="off" spellcheck="false" autofocus
+             placeholder="Issue or PR number" aria-label="Go to an issue, pull request or project by number"
+             data-i18n-placeholder="jumpPlaceholder" data-i18n-label="jumpLabel" />
+      <span id="jumpPickHint" class="jump-hint" data-i18n="jumpPickHint" hidden>↑↓ to pick</span>
+    </label>
+  </div>
+
   <main>
     <p id="popupMessage" class="popup-message" role="status" hidden></p>
+
+    <div id="jumpResults" hidden></div>
+    <p id="jumpHelp" class="empty-state jump-help" data-i18n="jumpHelp" hidden>
+      Type a number, or owner/repo#number for a repo not listed here.
+    </p>
 
     <section id="orgsSection">
       <h2 data-i18n="organizations">Organizations</h2>

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  issueOrPullUrl,
+  parseJumpInput,
   parseRepoFromUrl,
   RESERVED_OWNERS,
 } from "../extension/lib/parse-repo-url.js";
@@ -126,4 +128,51 @@ test("accepts repository names with dots, hyphens and underscores", () => {
       name
     );
   }
+});
+
+// ------------------------------------------------------- the number field
+
+test("a bare number is accepted with or without the #", () => {
+  assert.deepEqual(parseJumpInput("1234"), { number: 1234 });
+  assert.deepEqual(parseJumpInput("#1234"), { number: 1234 });
+  assert.deepEqual(parseJumpInput("  #7 "), { number: 7 });
+});
+
+test("owner/repo#number names a repo outside the user's lists", () => {
+  assert.deepEqual(parseJumpInput("kitly-co/creator-os#88"), {
+    owner: "kitly-co",
+    repo: "creator-os",
+    key: "kitly-co/creator-os",
+    number: 88,
+  });
+  // GitHub's own cross-repo syntax, and what people paste from Slack.
+  assert.equal(parseJumpInput("Octo-Org/Hello.World#3").key, "octo-org/hello.world");
+});
+
+test("anything that is not yet a whole reference is refused, not guessed", () => {
+  for (const half of ["", "#", "abc", "kitly-co/", "kitly-co/web", "kitly-co/web#", "12a", "1 2"]) {
+    assert.equal(parseJumpInput(half), null, `accepted "${half}"`);
+  }
+});
+
+test("zero is not a number GitHub hands out", () => {
+  assert.equal(parseJumpInput("0"), null);
+  assert.equal(parseJumpInput("nasa/api#0"), null);
+});
+
+test("the owner and repo are held to the same shape as a visited URL", () => {
+  assert.equal(parseJumpInput("-bad/repo#1"), null);
+  assert.equal(parseJumpInput("settings/profile#1"), null);
+  assert.equal(parseJumpInput("nasa/.hidden#1"), null);
+});
+
+test("a number opens /issues/, which GitHub redirects to a PR or discussion", () => {
+  assert.equal(
+    issueOrPullUrl("cli", "cli", 9999),
+    "https://github.com/cli/cli/issues/9999"
+  );
+  assert.equal(
+    issueOrPullUrl("a b", "c&d", 1),
+    "https://github.com/a%20b/c%26d/issues/1"
+  );
 });

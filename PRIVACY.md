@@ -37,8 +37,10 @@ Three things, all of them created by you using the extension:
 
 When a tab finishes loading a page on `github.com`, the extension reads that
 tab's address and checks whether it looks like a repository page. If it does, it
-records the owner and repository name. That is the only use of the
-`github.com` host permission, and it is why the extension asks for that
+records the owner and repository name. The popup also reads the address of the
+GitHub tab you are on when you open it, so that a number typed into it can go to
+that tab's repository first; it is read on the spot and not stored. Those are the
+only two uses of the `github.com` host permission, and it is why the extension asks for that
 permission rather than the much broader `tabs` permission, which would let it
 see the address of every tab you open anywhere.
 
@@ -71,6 +73,7 @@ While it is on, these are the only things sent:
 | A repo was opened | Whether it came from your favorites or your recent list |
 | A repo was starred or unstarred | Whether it was added or removed |
 | You reached the limit of five favorites | Nothing |
+| An issue, pull request or project was opened by number | Which list it came from: the current tab, favorites, recents, an organization's projects, or a repository typed in full. Never the number |
 | Tracking was paused or resumed | Which of the two |
 | A save to Chrome's storage failed | Nothing |
 
@@ -94,7 +97,8 @@ server while it is being handled.
 - **`storage`** so your organizations, favorites and recent list survive closing
   the browser.
 - **`https://github.com/*`** so the extension can read the address of GitHub tabs
-  you open, which is what produces the recent list.
+  you open, which is what produces the recent list and lets a typed number go to
+  the repository in the current tab.
 - **`https://cloud.umami.is/*`**, optional and not requested at install. Chrome
   only asks for it if you turn on usage stats, and it is given up again when you
   turn them off.

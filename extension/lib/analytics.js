@@ -24,6 +24,7 @@ export const EVENT_SCREENS = {
   favorite_toggled: "/favorite",
   favorite_limit_hit: "/favorite/limit",
   tracking_toggled: "/tracking",
+  number_jumped: "/jump",
   sync_write_failed: "/error/sync-write",
 };
 

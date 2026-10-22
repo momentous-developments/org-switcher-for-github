@@ -9,6 +9,7 @@
   --star-idle: #6e7681;
   --track-on: #3fb950;
   --hover: #1c2128;
+  --accent-dim: rgba(56, 139, 253, 0.15);
 }
 
 * { box-sizing: border-box; }
@@ -61,6 +62,87 @@ header {
 
 main {
   padding: 8px 0 12px;
+}
+
+/* The number field. It sits outside main, above the lists it filters, and
+   takes focus when the popup opens so typing a number needs no click. */
+.jump {
+  padding: 10px 12px 0;
+}
+
+.jump-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: text;
+}
+
+.jump-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.jump-hash {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.jump-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.jump-field input::placeholder {
+  color: var(--star-idle);
+}
+
+.jump-hint {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Two classes, because .empty-state comes later in this file and would
+   otherwise take the side margin back off. */
+.empty-state.jump-help {
+  margin: 4px 12px 0;
+}
+
+/* A class rather than the hidden attribute, because render() owns that
+   attribute on these sections and would hand them back mid-search. */
+.jump-hidden {
+  display: none;
+}
+
+.num-tag {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.proj-tag {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border: 1px solid rgba(56, 139, 253, 0.4);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* The row Enter will open. The bar on the left keeps it readable as the
+   selection when the pointer is hovering a different row. */
+.jump-row.selected {
+  background: var(--accent-dim);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 section {

@@ -86,3 +86,14 @@ test("an empty personal list leaves every account an organization", () => {
     "https://github.com/orgs/nasa/repositories"
   );
 });
+
+test("a project by number uses /orgs/ or /users/, by account kind", () => {
+  assert.equal(
+    ORG_DESTINATIONS.project("github", false, 4247),
+    "https://github.com/orgs/github/projects/4247"
+  );
+  assert.equal(
+    ORG_DESTINATIONS.project("noodles", true, 3),
+    "https://github.com/users/noodles/projects/3"
+  );
+});

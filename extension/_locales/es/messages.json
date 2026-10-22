@@ -75,6 +75,56 @@
       }
     }
   },
+  "jumpPlaceholder": {
+    "message": "Número de problema o solicitud"
+  },
+  "jumpLabel": {
+    "message": "Ir a un problema, una solicitud de incorporación de cambios o un proyecto por número"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ para elegir"
+  },
+  "jumpThisTab": {
+    "message": "Esta pestaña"
+  },
+  "jumpProject": {
+    "message": "Proyecto $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "Abrir #$NUMBER$ en $REPO$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "Abrir el proyecto $NUMBER$ de $ORG$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "Escribe un número, u owner/repo#número para un repositorio que no aparece aquí."
+  },
   "addToFavorites": {
     "message": "Añadir a favoritos"
   },
@@ -253,6 +303,9 @@
   },
   "sentRepoStarred": {
     "message": "Que se marcó o desmarcó un repositorio con una estrella"
+  },
+  "sentNumberJumped": {
+    "message": "Que se abrió un problema, una solicitud de incorporación de cambios o un proyecto por número, y desde qué lista, pero nunca el número"
   },
   "sentTrackingToggled": {
     "message": "Que el registro se pausó o se reanudó"

@@ -8,6 +8,11 @@ import {
 } from "./lib/analytics.js";
 import { recordDay, settle, shouldShowPrompt } from "./lib/prompt-schedule.js";
 import { MAX_FAVORITES } from "./lib/favorites.js";
+import {
+  issueOrPullUrl,
+  parseJumpInput,
+  parseRepoFromUrl,
+} from "./lib/parse-repo-url.js";
 
 // Events are handed to the service worker rather than sent from here. Clicking
 // a row opens a tab, which closes the popup and would cancel a fetch started
@@ -205,7 +210,7 @@ async function toggleFavorite(repo) {
   }
   if (await saveSync({ favorites: next })) {
     track("favorite_toggled", { action: exists ? "remove" : "add" });
-    render();
+    popupState = await render();
   }
 }
 
@@ -261,6 +266,154 @@ async function render() {
 
   return state;
 }
+
+// ---------------------------------------------------- jump to a number
+
+// An issue or PR number belongs to a repo, never to an organization, so a bare
+// number is offered against every repo the popup already knows about, and the
+// user picks. The repo in the current tab comes first and is selected, which
+// keeps the common case to typing the number and pressing Enter. Organizations
+// offer their project with that number, the one thing numbered per account.
+
+const jumpInput = document.getElementById("jumpInput");
+const jumpResults = document.getElementById("jumpResults");
+const jumpHelp = document.getElementById("jumpHelp");
+const listSections = ["orgsSection", "favoritesSection", "recentSection"].map(
+  (id) => document.getElementById(id)
+);
+
+let popupState = null;
+let tabRepo = null;
+let jumpRows = [];
+let selected = 0;
+
+// The github.com host permission is what lets this read the address of a
+// GitHub tab. For any other tab Chrome leaves url undefined, which is the
+// right answer here anyway.
+async function readTabRepo() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    return tab?.url ? parseRepoFromUrl(tab.url) : null;
+  } catch {
+    return null;
+  }
+}
+
+function jumpGroups(parsed) {
+  const { number } = parsed;
+  const repoTarget = (repo, from) => ({
+    from,
+    url: issueOrPullUrl(repo.owner, repo.repo, number),
+    label: t("jumpOpenInRepo", number, `${repo.owner}/${repo.repo}`),
+    repo,
+  });
+
+  if (parsed.owner) return [{ items: [repoTarget(parsed, "typed")] }];
+
+  const { orgs, favorites, personalAccounts, recentRepos } = popupState;
+  const seen = new Set(tabRepo ? [tabRepo.key] : []);
+  const fresh = (r) => !seen.has(r.key) && seen.add(r.key);
+
+  return [
+    { heading: t("jumpThisTab"), items: tabRepo ? [repoTarget(tabRepo, "tab")] : [] },
+    { heading: t("favorites"), items: favorites.filter(fresh).map((r) => repoTarget(r, "favorite")) },
+    {
+      heading: t("recentRepos"),
+      items: recentRepos.filter(fresh).slice(0, MAX_RECENT_SHOWN).map((r) => repoTarget(r, "recent")),
+    },
+    {
+      heading: t("organizations"),
+      items: orgs.map((org) => {
+        const personal = isPersonalAccount(personalAccounts, org);
+        return {
+          from: "project",
+          url: ORG_DESTINATIONS.project(org, personal, number),
+          label: t("jumpOpenProject", number, org),
+          org,
+          personal,
+        };
+      }),
+    },
+  ].filter((g) => g.items.length > 0);
+}
+
+function makeJumpRow(item, number, index) {
+  const btn = document.createElement("button");
+  btn.className = "row-btn jump-row";
+  btn.id = `jump-${index}`;
+  btn.title = item.label;
+  btn.setAttribute("aria-label", item.label);
+  if (item.repo) {
+    btn.innerHTML = `${REPO_ICON}<span class="row-label"><span class="repo-owner">${escapeHtml(item.repo.owner)}/</span>${escapeHtml(item.repo.repo)}</span><span class="num-tag">#${number}</span>`;
+  } else {
+    btn.innerHTML = `${item.personal ? PERSON_ICON : ORG_ICON}<span class="row-label">${escapeHtml(item.org)}</span><span class="proj-tag">${escapeHtml(t("jumpProject", number))}</span>`;
+  }
+  btn.addEventListener("click", () => openJump(item));
+  const li = document.createElement("li");
+  li.appendChild(btn);
+  return li;
+}
+
+function openJump(item) {
+  track("number_jumped", { to: item.from });
+  openUrl(item.url);
+}
+
+function select(index) {
+  if (jumpRows.length === 0) return;
+  selected = (index + jumpRows.length) % jumpRows.length;
+  jumpRows.forEach((row, i) => row.btn.classList.toggle("selected", i === selected));
+  jumpRows[selected].btn.scrollIntoView({ block: "nearest" });
+}
+
+function renderJump() {
+  const text = jumpInput.value.trim();
+  const parsed = text ? parseJumpInput(text) : null;
+  // The # in front of the field reads wrongly once someone is typing
+  // owner/repo#number, which carries its own.
+  document.getElementById("jumpHash").hidden = text.includes("/");
+
+  jumpResults.innerHTML = "";
+  jumpRows = [];
+  const groups = parsed ? jumpGroups(parsed) : [];
+
+  groups.forEach((group) => {
+    const section = document.createElement("section");
+    if (group.heading) {
+      const h2 = document.createElement("h2");
+      h2.textContent = group.heading;
+      section.appendChild(h2);
+    }
+    const ul = document.createElement("ul");
+    ul.className = "repo-list";
+    group.items.forEach((item) => {
+      const li = makeJumpRow(item, parsed.number, jumpRows.length);
+      jumpRows.push({ item, btn: li.firstChild });
+      ul.appendChild(li);
+    });
+    section.appendChild(ul);
+    jumpResults.appendChild(section);
+  });
+
+  const jumping = text !== "";
+  listSections.forEach((s) => s.classList.toggle("jump-hidden", jumping));
+  jumpResults.hidden = jumpRows.length === 0;
+  jumpHelp.hidden = !jumping || jumpRows.length > 0;
+  document.getElementById("jumpPickHint").hidden = jumpRows.length < 2;
+  select(0);
+}
+
+jumpInput.addEventListener("input", renderJump);
+
+jumpInput.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    select(selected + (e.key === "ArrowDown" ? 1 : -1));
+  } else if (e.key === "Enter" && jumpRows.length > 0) {
+    e.preventDefault();
+    openJump(jumpRows[selected].item);
+  }
+});
 
 document.getElementById("settingsBtn").addEventListener("click", () => {
   chrome.runtime.openOptionsPage();
@@ -318,7 +471,11 @@ document.getElementById("statsPromptDismiss").addEventListener("click", settlePr
 
 async function start() {
   localizeDocument();
-  const state = await render();
+  jumpInput.focus();
+  const [state, repo] = await Promise.all([render(), readTabRepo()]);
+  popupState = state;
+  tabRepo = repo;
+  renderJump();
   reportOpen(state);
   await maybeOfferStats();
 }

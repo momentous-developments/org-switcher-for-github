@@ -75,6 +75,56 @@
       }
     }
   },
+  "jumpPlaceholder": {
+    "message": "問題または Pull Request の番号"
+  },
+  "jumpLabel": {
+    "message": "番号で問題、Pull Request、プロジェクトを開く"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ で選択"
+  },
+  "jumpThisTab": {
+    "message": "このタブ"
+  },
+  "jumpProject": {
+    "message": "プロジェクト $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "$REPO$ の #$NUMBER$ を開く",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "$ORG$ のプロジェクト $NUMBER$ を開く",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "番号を入力してください。ここにないリポジトリは owner/repo#番号 で指定できます。"
+  },
   "addToFavorites": {
     "message": "お気に入りに追加"
   },
@@ -253,6 +303,9 @@
   },
   "sentRepoStarred": {
     "message": "リポジトリに星が付けられた、または外されたこと"
+  },
+  "sentNumberJumped": {
+    "message": "問題、Pull Request、プロジェクトが番号で開かれたこと、およびどのリストからか（番号そのものは送信されません）"
   },
   "sentTrackingToggled": {
     "message": "記録が一時停止または再開されたこと"

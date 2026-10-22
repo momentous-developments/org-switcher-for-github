@@ -82,6 +82,60 @@
     },
     "description": "Accessible name for an org shortcut button, e.g. \"nasa - Repositories\"."
   },
+  "jumpPlaceholder": {
+    "message": "Issue or PR number",
+    "description": "Placeholder in the number field at the top of the popup. Kept short: the field is about 30 characters wide."
+  },
+  "jumpLabel": {
+    "message": "Go to an issue, pull request or project by number"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ to pick",
+    "description": "Shown inside the number field when more than one destination is listed. The arrows are the arrow keys."
+  },
+  "jumpThisTab": {
+    "message": "This tab",
+    "description": "Section heading for the repo open in the current browser tab."
+  },
+  "jumpProject": {
+    "message": "Project $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "Open #$NUMBER$ in $REPO$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "Open project $NUMBER$ of $ORG$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "Type a number, or owner/repo#number for a repo not listed here.",
+    "description": "\"owner/repo#number\" is literal syntax the field accepts. Translate \"number\" only."
+  },
   "addToFavorites": {
     "message": "Add to favourites"
   },
@@ -262,6 +316,9 @@
   },
   "sentRepoStarred": {
     "message": "That a repo was starred or unstarred"
+  },
+  "sentNumberJumped": {
+    "message": "That an issue, PR or project was opened by number, and from which list, but never the number"
   },
   "sentTrackingToggled": {
     "message": "That tracking was paused or resumed"

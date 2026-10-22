@@ -75,6 +75,56 @@
       }
     }
   },
+  "jumpPlaceholder": {
+    "message": "Nummer (Problem oder Pull-Anfrage)"
+  },
+  "jumpLabel": {
+    "message": "Ein Problem, eine Pull-Anfrage oder ein Projekt per Nummer öffnen"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ zum Wählen"
+  },
+  "jumpThisTab": {
+    "message": "Dieser Tab"
+  },
+  "jumpProject": {
+    "message": "Projekt $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "#$NUMBER$ in $REPO$ öffnen",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "Projekt $NUMBER$ von $ORG$ öffnen",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "Gib eine Nummer ein, oder owner/repo#nummer für ein Repository, das hier nicht steht."
+  },
   "addToFavorites": {
     "message": "Zu Favoriten hinzufügen"
   },
@@ -253,6 +303,9 @@
   },
   "sentRepoStarred": {
     "message": "Dass ein Repository mit einem Stern versehen oder der Stern entfernt wurde"
+  },
+  "sentNumberJumped": {
+    "message": "Dass ein Problem, eine Pull-Anfrage oder ein Projekt per Nummer geöffnet wurde, und aus welcher Liste, aber nie die Nummer"
   },
   "sentTrackingToggled": {
     "message": "Dass die Erfassung pausiert oder fortgesetzt wurde"

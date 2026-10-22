@@ -30,6 +30,12 @@ export const ORG_DESTINATIONS = {
     personal
       ? `https://github.com/${encodeURIComponent(name)}?tab=projects`
       : `https://github.com/orgs/${encodeURIComponent(name)}/projects`,
+
+  // A single project, by number. Unlike the tab pages above, both kinds have a
+  // path form here: /users/ for a personal account, confirmed against a real
+  // project on 2026-10-22, and /orgs/ for an organization.
+  project: (name, personal, number) =>
+    `https://github.com/${personal ? "users" : "orgs"}/${encodeURIComponent(name)}/projects/${number}`,
 };
 
 // Which accounts are personal is kept as its own list of names rather than by

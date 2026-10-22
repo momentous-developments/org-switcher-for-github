@@ -50,3 +50,39 @@ export function parseRepoFromUrl(urlString) {
 
   return { owner, repo, key: `${owner}/${repo}`.toLowerCase() };
 }
+
+// GitHub numbers issues, pull requests and discussions from one counter per
+// repo, and /issues/{n} redirects to whichever of the three n turns out to be.
+// So the popup never has to know which kind a number is, and still makes no
+// request to find out.
+export function issueOrPullUrl(owner, repo, number) {
+  return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues/${number}`;
+}
+
+const JUMP_NUMBER = String.raw`#?(\d{1,9})`;
+const BARE_JUMP = new RegExp(`^${JUMP_NUMBER}$`);
+const REPO_JUMP = new RegExp(`^([^/\\s]+)/([^/#\\s]+)\\s*${JUMP_NUMBER}$`);
+
+// What the popup's number field accepts: a bare number, with or without the
+// #, or owner/repo#number for a repo that is not in any of the user's lists.
+// Returns { number }, or { owner, repo, key, number }, or null for anything
+// else, including a half-typed reference.
+export function parseJumpInput(raw) {
+  const text = String(raw).trim();
+
+  const bare = text.match(BARE_JUMP);
+  if (bare) {
+    const number = Number(bare[1]);
+    return number > 0 ? { number } : null;
+  }
+
+  const full = text.match(REPO_JUMP);
+  if (!full) return null;
+  const [, owner, repo, digits] = full;
+  const number = Number(digits);
+  if (number <= 0) return null;
+  if (RESERVED_OWNERS.has(owner.toLowerCase())) return null;
+  if (!ORG_SLUG_PATTERN.test(owner)) return null;
+  if (!REPO_NAME_PATTERN.test(repo) || repo.startsWith(".")) return null;
+  return { owner, repo, key: `${owner}/${repo}`.toLowerCase(), number };
+}
