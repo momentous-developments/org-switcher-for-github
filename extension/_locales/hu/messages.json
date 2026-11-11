@@ -1,0 +1,352 @@
+{
+  "appName": {
+    "message": "Org Switcher for GitHub",
+    "description": "Extension name. A product name, so it is not translated."
+  },
+  "appDescription": {
+    "message": "Egy kattintással elérheted GitHub-szervezeteidet és a legutóbbi vagy kedvenc repóidat. Nem hivatalos, nem a GitHub készítette.",
+    "description": "Store summary and the line Chrome shows in its extension manager. 132 character limit."
+  },
+  "settings": {
+    "message": "Beállítások"
+  },
+  "dismiss": {
+    "message": "Bezárás"
+  },
+  "organizations": {
+    "message": "Szervezetek",
+    "description": "Section heading. GitHub's own term for the account kind, so it keeps GitHub's spelling in every English locale."
+  },
+  "favorites": {
+    "message": "Kedvencek",
+    "description": "Section heading. This extension's own feature, not a GitHub one, so it may follow local spelling."
+  },
+  "recentRepos": {
+    "message": "Legutóbbi repók"
+  },
+  "popupOrgsEmpty": {
+    "message": "Még nincs hozzáadva szervezet. Kattints a ⚙ ikonra a hozzáadáshoz.",
+    "description": "Empty state in the popup. The gear matches the glyph on the settings button."
+  },
+  "popupStatsPrompt": {
+    "message": "Segíts jobbá tenni ezt a bővítményt"
+  },
+  "trackingActive": {
+    "message": "Repók rögzítése"
+  },
+  "trackingPaused": {
+    "message": "Rögzítés szüneteltetve"
+  },
+  "pause": {
+    "message": "Szünet"
+  },
+  "resume": {
+    "message": "Folytatás"
+  },
+  "pauseTrackingLabel": {
+    "message": "A legutóbbi repók rögzítésének szüneteltetése",
+    "description": "Accessible name for the Pause button, which on its own would announce as just \"Pause\"."
+  },
+  "resumeTrackingLabel": {
+    "message": "A legutóbbi repók rögzítésének folytatása"
+  },
+  "openOrgRepositories": {
+    "message": "A(z) $ORG$ repóinak megnyitása",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "destOverview": {
+    "message": "Áttekintés"
+  },
+  "destRepositories": {
+    "message": "Repók"
+  },
+  "destProjects": {
+    "message": "Projektek"
+  },
+  "orgActionLabel": {
+    "message": "$ORG$ - $ACTION$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      },
+      "action": {
+        "content": "$2",
+        "example": "Repositories"
+      }
+    },
+    "description": "Accessible name for an org shortcut button, e.g. \"nasa - Repositories\"."
+  },
+  "jumpPlaceholder": {
+    "message": "Issue vagy PR száma"
+  },
+  "jumpLabel": {
+    "message": "Ugrás issue-ra, pull requestre vagy projektre szám alapján"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ választás"
+  },
+  "jumpThisTab": {
+    "message": "Ez a lap"
+  },
+  "jumpProject": {
+    "message": "Projekt $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "#$NUMBER$ megnyitása itt: $REPO$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "Projekt $NUMBER$ megnyitása itt: $ORG$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "Írj be egy számot, vagy owner/repo#szám formát egy itt nem szereplő repóhoz."
+  },
+  "addToFavorites": {
+    "message": "Hozzáadás a kedvencekhez"
+  },
+  "removeFromFavorites": {
+    "message": "Eltávolítás a kedvencekből"
+  },
+  "addRepoToFavorites": {
+    "message": "$REPO$ hozzáadása a kedvencekhez",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "removeRepoFromFavorites": {
+    "message": "$REPO$ eltávolítása a kedvencekből",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "favoriteLimitReached": {
+    "message": "Legfeljebb $COUNT$ kedvencet rögzíthetsz. Vegyél le egy csillagot, hogy legyen hely.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "errorSyncRefused": {
+    "message": "Nem sikerült menteni. A Chrome szinkronizált tárolója elutasította az írást."
+  },
+  "optionsTitle": {
+    "message": "Org Switcher for GitHub - Beállítások",
+    "description": "Browser tab title for the settings page."
+  },
+  "optionsSubtitle": {
+    "message": "Add hozzá azokat a szervezeteket, amelyeket gyorsan el akarsz érni. Írd be a nevet a GitHub-címből, vagy illeszd be magát a címet. A személyes fiókok is működnek - add meg a saját felhasználóneved, és állítsd a típusát Személyes fiókra."
+  },
+  "orgInputPlaceholder": {
+    "message": "org-slug",
+    "description": "Placeholder in the add-organization field. Refers to the name in a GitHub URL."
+  },
+  "addOrganization": {
+    "message": "Szervezet hozzáadása"
+  },
+  "noOrganizationsYet": {
+    "message": "Még nincs hozzáadva szervezet."
+  },
+  "accountTypeLabel": {
+    "message": "A(z) $ORG$ fióktípusa",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "accountTypeTitle": {
+    "message": "A szervezetek és a személyes fiókok eltérő GitHub-címeket használnak"
+  },
+  "accountTypeOrganization": {
+    "message": "Szervezet"
+  },
+  "accountTypePersonal": {
+    "message": "Személyes fiók"
+  },
+  "moveUp": {
+    "message": "Mozgatás felfelé"
+  },
+  "moveDown": {
+    "message": "Mozgatás lefelé"
+  },
+  "remove": {
+    "message": "Eltávolítás"
+  },
+  "removeFavorite": {
+    "message": "Kedvenc eltávolítása"
+  },
+  "favoritesSubtitle": {
+    "message": "A felugró ablakban kezelheted: kattints a csillagra egy legutóbbi repó mellett. Itt is eltávolíthatod őket."
+  },
+  "noFavoritesYet": {
+    "message": "Még nincs kedvencnek jelölt repó."
+  },
+  "recentReposSubtitle": {
+    "message": "A felugró ablak azokat a repókat sorolja fel, amelyeket mostanában nyitottál meg a github.com oldalon. A lista a megnyitott lapok címéből áll össze, csak ezen a számítógépen marad, és soha nem kerül sehová. Bármikor szüneteltetheted a felugró ablak alján lévő Szünet hivatkozással."
+  },
+  "clearRecentHistory": {
+    "message": "Előzmények törlése"
+  },
+  "recentHistoryCleared": {
+    "message": "Az előzmények törölve."
+  },
+  "moveSetup": {
+    "message": "Konfiguráció áthelyezése másik Chrome-profilba"
+  },
+  "moveSetupSubtitle": {
+    "message": "A Chrome profilonként külön tárolja a bővítmények beállításait, ezért egy második profil üresen indul. Másold ki itt a konfigurációdat, majd illeszd be a másik profil Beállításaiban. A vágólapon marad - semmit nem küld el sehova."
+  },
+  "copySetup": {
+    "message": "Konfigurációm másolása"
+  },
+  "setupCopied": {
+    "message": "Másolva."
+  },
+  "pasteSetupLabel": {
+    "message": "Vagy illessz be egy másik profilból másolt konfigurációt"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:..."
+  },
+  "applySetup": {
+    "message": "Hozzáadás ehhez a profilhoz"
+  },
+  "setupApplied": {
+    "message": "Hozzáadott szervezetek: $ORGS$. Hozzáadott kedvencek: $FAVORITES$.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "Ebből a konfigurációból minden megvan már ebben a profilban."
+  },
+  "setupFavoritesSkipped": {
+    "message": "A korláton (legfeljebb $LIMIT$) felüli kedvencek: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "Ez nem ennek a bővítménynek a konfigurációjának tűnik. \"osg1:\" előtaggal kellene kezdődnie."
+  },
+  "errorSetupEmpty": {
+    "message": "Ebben a konfigurációban nincs mit hozzáadni."
+  },
+  "usageStats": {
+    "message": "Használati statisztika"
+  },
+  "sendAnonymousStats": {
+    "message": "Névtelen használati statisztika küldése"
+  },
+  "usageStatsNote": {
+    "message": "Azt számolja, a bővítmény mely részeit használják, hogy fejleszteni lehessen. Soha nem a szervezeteid vagy a repóid nevét, és nem azt, amit meglátogatsz. Alapból ki van kapcsolva, és bármikor újra kikapcsolhatod."
+  },
+  "whatGetsSent": {
+    "message": "Mi kerül elküldésre, ha be van kapcsolva"
+  },
+  "sentPopupOpened": {
+    "message": "Hogy megnyílt a felugró ablak"
+  },
+  "sentOrgOpened": {
+    "message": "Hogy megnyílt egy szervezet, és melyik gombról"
+  },
+  "sentRepoOpened": {
+    "message": "Hogy megnyílt egy repó, és a kedvencekből vagy a legutóbbiakból-e"
+  },
+  "sentRepoStarred": {
+    "message": "Hogy egy repó csillagot kapott vagy elvesztette azt"
+  },
+  "sentNumberJumped": {
+    "message": "Hogy szám alapján megnyílt egy issue, PR vagy projekt, és melyik listából, de a számot soha"
+  },
+  "sentTrackingToggled": {
+    "message": "Hogy a rögzítés szünetelt vagy folytatódott"
+  },
+  "sentCounts": {
+    "message": "Hozzávetőlegesen hány szervezeted és kedvenced van, sávokban"
+  },
+  "neverSent": {
+    "message": "Soha nem név, URL vagy bármi, ami azonosít téged."
+  },
+  "errorEnterSlug": {
+    "message": "Adj meg egy szervezetnevet."
+  },
+  "errorInvalidSlug": {
+    "message": "Ez nem tűnik érvényes GitHub-szervezetnévnek (csak betűk, számok és kötőjelek)."
+  },
+  "errorAlreadyInList": {
+    "message": "A(z) „$SLUG$” már szerepel a listádban.",
+    "placeholders": {
+      "slug": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "errorClearRefused": {
+    "message": "Nem sikerült törölni az előzményeket. A Chrome tárolója elutasította az írást."
+  },
+  "errorStatsNotConfigured": {
+    "message": "A használati statisztika nincs beállítva ebben a buildben, így semmi nem kerülne elküldésre."
+  },
+  "errorPermissionDeclined": {
+    "message": "Az engedélyt elutasítottad, így a használati statisztika kikapcsolva marad."
+  },
+  "disclaimer": {
+    "message": "Nem hivatalos. Nem áll kapcsolatban a GitHub, Inc.-kel, nem is támogatja vagy szponzorálja a GitHub, Inc. A GitHub a GitHub, Inc. védjegye."
+  }
+}
