@@ -31,11 +31,9 @@ organization.
   each profile, so a second profile starts out empty. Settings can copy your
   organizations and favorites to the clipboard as one line of text, and add
   them to another profile when you paste it in there.
-- **Languages.** English, British English, German, Spanish and Japanese,
-  chosen by Chrome from the language you have set. Each locale follows
-  GitHub's own vocabulary rather than translating around it, so it is
-  "Organization" in English and Japanese, "Organisation" in German and
-  "Organización" in Spanish, matching what github.com calls them.
+- **Languages.** English and British English, chosen by Chrome from the
+  language you have set. Both say "Organization", since that is how github.com
+  spells it for a reader in the UK too.
 
 ## Install
 
