@@ -123,7 +123,7 @@
     }
   },
   "jumpHelp": {
-    "message": "Escribe un número, u owner/repo#número para un repositorio que no aparece aquí."
+    "message": "Escribe un número, o owner/repo#número para un repositorio que no aparece aquí."
   },
   "addToFavorites": {
     "message": "Añadir a favoritos"
@@ -150,7 +150,7 @@
     }
   },
   "favoriteLimitReached": {
-    "message": "Puedes fijar hasta $COUNT$ favoritos. Quita una estrella para hacer sitio.",
+    "message": "Puedes fijar hasta $COUNT$ favoritos. Quita una estrella para hacer espacio.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -207,13 +207,13 @@
     "message": "Quitar favorito"
   },
   "favoritesSubtitle": {
-    "message": "Se gestionan desde la ventana emergente, haciendo clic en la estrella que hay junto a un repositorio reciente. También puedes quitarlos aquí."
+    "message": "Se gestionan desde la ventana emergente, haciendo clic en la estrella que está junto a un repositorio reciente. También puedes quitarlos aquí."
   },
   "noFavoritesYet": {
     "message": "Aún no has fijado ningún repositorio favorito."
   },
   "recentReposSubtitle": {
-    "message": "La ventana emergente muestra los repositorios que has abierto hace poco en github.com. Esa lista se obtiene de la dirección de las pestañas que abres, se guarda solo en este equipo y nunca se envía a ningún sitio. Puedes pausarla cuando quieras con el enlace «Pausar» al final de la ventana."
+    "message": "La ventana emergente muestra los repositorios que has abierto hace poco en github.com. Esa lista se obtiene de los URLs de las pestañas que abres, se guarda solo en este equipo y nunca se envía a ningún sitio. Puedes pausarla cuando quieras con el enlace «Pausar» al final de la ventana."
   },
   "clearRecentHistory": {
     "message": "Borrar el historial reciente"
@@ -234,14 +234,14 @@
     "message": "Copiado."
   },
   "pasteSetupLabel": {
-    "message": "O pega una configuración copiada de otro perfil"
+    "message": "O pega una configuración copiada desde otro perfil."
   },
   "setupInPlaceholder": {
     "message": "osg1:...",
     "description": "The literal prefix a setup string starts with. Not translated."
   },
   "applySetup": {
-    "message": "Añadirla a este perfil"
+    "message": "Añadir a este perfil"
   },
   "setupApplied": {
     "message": "Se han añadido $ORGS$ organizaciones y $FAVORITES$ favoritos.",
@@ -287,7 +287,7 @@
     "message": "Enviar estadísticas de uso anónimas"
   },
   "usageStatsNote": {
-    "message": "Cuenta qué partes de la extensión se usan, para poder mejorarla. Nunca los nombres de tus organizaciones, los nombres de repositorios ni lo que visitas. Está desactivado salvo que lo actives, y puedes volver a desactivarlo cuando quieras."
+    "message": "Cuenta qué partes de la extensión se usan, para poder mejorarla. Nunca los nombres de tus organizaciones, los nombres de repositorios ni lo que visitas. Está desactivado inicialmente, y puedes activarlo o desactivarlo cuando quieras."
   },
   "whatGetsSent": {
     "message": "Qué se envía cuando está activado"
