@@ -1,0 +1,343 @@
+{
+  "appName": {
+    "message": "Org Switcher for GitHub"
+  },
+  "appDescription": {
+    "message": "Deschide dintr-un clic organizațiile tale GitHub și repo-urile recente sau favorite. Neoficial, nu este creat de GitHub."
+  },
+  "settings": {
+    "message": "Setări"
+  },
+  "dismiss": {
+    "message": "Închide"
+  },
+  "organizations": {
+    "message": "Organizații"
+  },
+  "favorites": {
+    "message": "Favorite"
+  },
+  "recentRepos": {
+    "message": "Repo-uri recente"
+  },
+  "popupOrgsEmpty": {
+    "message": "Nu ai adăugat încă nicio organizație. Dă clic pe ⚙ ca să adaugi."
+  },
+  "popupStatsPrompt": {
+    "message": "Ajută la îmbunătățirea acestei extensii"
+  },
+  "trackingActive": {
+    "message": "Se urmăresc repo-urile recente"
+  },
+  "trackingPaused": {
+    "message": "Urmărire întreruptă"
+  },
+  "pause": {
+    "message": "Întrerupe"
+  },
+  "resume": {
+    "message": "Reia"
+  },
+  "pauseTrackingLabel": {
+    "message": "Întrerupe urmărirea repo-urilor recente"
+  },
+  "resumeTrackingLabel": {
+    "message": "Reia urmărirea repo-urilor recente"
+  },
+  "openOrgRepositories": {
+    "message": "Deschide repository-urile $ORG$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "destOverview": {
+    "message": "Prezentare generală"
+  },
+  "destRepositories": {
+    "message": "Repository-uri"
+  },
+  "destProjects": {
+    "message": "Proiecte"
+  },
+  "orgActionLabel": {
+    "message": "$ORG$ - $ACTION$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      },
+      "action": {
+        "content": "$2",
+        "example": "Repositories"
+      }
+    }
+  },
+  "jumpPlaceholder": {
+    "message": "Număr de issue sau PR"
+  },
+  "jumpLabel": {
+    "message": "Mergi la un issue, un pull request sau un proiect după număr"
+  },
+  "jumpPickHint": {
+    "message": "↑↓ pentru a alege"
+  },
+  "jumpThisTab": {
+    "message": "Fila aceasta"
+  },
+  "jumpProject": {
+    "message": "Proiectul $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
+  },
+  "jumpOpenInRepo": {
+    "message": "Deschide #$NUMBER$ în $REPO$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "repo": {
+        "content": "$2",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "jumpOpenProject": {
+    "message": "Deschide proiectul $NUMBER$ din $ORG$",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "1234"
+      },
+      "org": {
+        "content": "$2",
+        "example": "nasa"
+      }
+    }
+  },
+  "jumpHelp": {
+    "message": "Tastează un număr sau owner/repo#număr pentru un repo care nu e în listă."
+  },
+  "addToFavorites": {
+    "message": "Adaugă la favorite"
+  },
+  "removeFromFavorites": {
+    "message": "Elimină din favorite"
+  },
+  "addRepoToFavorites": {
+    "message": "Adaugă $REPO$ la favorite",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "removeRepoFromFavorites": {
+    "message": "Elimină $REPO$ din favorite",
+    "placeholders": {
+      "repo": {
+        "content": "$1",
+        "example": "octocat/hello-world"
+      }
+    }
+  },
+  "favoriteLimitReached": {
+    "message": "Poți fixa cel mult $COUNT$ favorite. Scoate steaua de la unul ca să faci loc.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "errorSyncRefused": {
+    "message": "Nu s-a putut salva. Stocarea sincronizată din Chrome a refuzat scrierea."
+  },
+  "optionsTitle": {
+    "message": "Org Switcher for GitHub - Setări"
+  },
+  "optionsSubtitle": {
+    "message": "Adaugă organizațiile pe care vrei să le ai la îndemână. Introdu numele din adresa lor GitHub sau lipește adresa în sine. Merg și conturile personale - adaugă-ți numele de utilizator și setează tipul la Cont personal."
+  },
+  "orgInputPlaceholder": {
+    "message": "org-slug"
+  },
+  "addOrganization": {
+    "message": "Adaugă organizația"
+  },
+  "noOrganizationsYet": {
+    "message": "Nu ai adăugat încă nicio organizație."
+  },
+  "accountTypeLabel": {
+    "message": "Tipul contului pentru $ORG$",
+    "placeholders": {
+      "org": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "accountTypeTitle": {
+    "message": "Organizațiile și conturile personale folosesc adrese GitHub diferite"
+  },
+  "accountTypeOrganization": {
+    "message": "Organizație"
+  },
+  "accountTypePersonal": {
+    "message": "Cont personal"
+  },
+  "moveUp": {
+    "message": "Mută mai sus"
+  },
+  "moveDown": {
+    "message": "Mută mai jos"
+  },
+  "remove": {
+    "message": "Elimină"
+  },
+  "removeFavorite": {
+    "message": "Elimină din favorite"
+  },
+  "favoritesSubtitle": {
+    "message": "Se gestionează din popup, dând clic pe steaua de lângă un repo recent. Le poți elimina și de aici."
+  },
+  "noFavoritesYet": {
+    "message": "Nu ai fixat încă niciun repo favorit."
+  },
+  "recentReposSubtitle": {
+    "message": "Popup-ul afișează repo-urile pe care le-ai deschis recent pe github.com. Lista se alcătuiește din adresele filelor pe care le deschizi, se păstrează doar pe acest computer și nu este trimisă nicăieri. O poți întrerupe oricând cu linkul Întrerupe din partea de jos a popup-ului."
+  },
+  "clearRecentHistory": {
+    "message": "Șterge istoricul recent"
+  },
+  "recentHistoryCleared": {
+    "message": "Istoricul recent a fost șters."
+  },
+  "moveSetup": {
+    "message": "Mută configurația într-un alt profil Chrome"
+  },
+  "moveSetupSubtitle": {
+    "message": "Chrome păstrează setările extensiilor separat pentru fiecare profil, așa că un al doilea profil pornește gol. Copiază-ți configurația de aici, apoi lipește-o în Setări în celălalt profil. Rămâne în clipboard - nu se trimite nimic nicăieri."
+  },
+  "copySetup": {
+    "message": "Copiază configurația mea"
+  },
+  "setupCopied": {
+    "message": "Copiat."
+  },
+  "pasteSetupLabel": {
+    "message": "Sau lipește o configurație copiată din alt profil"
+  },
+  "setupInPlaceholder": {
+    "message": "osg1:..."
+  },
+  "applySetup": {
+    "message": "Adaug-o în acest profil"
+  },
+  "setupApplied": {
+    "message": "Organizații adăugate: $ORGS$. Favorite adăugate: $FAVORITES$.",
+    "placeholders": {
+      "orgs": {
+        "content": "$1",
+        "example": "3"
+      },
+      "favorites": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "setupNothingNew": {
+    "message": "Tot ce conține configurația există deja în acest profil."
+  },
+  "setupFavoritesSkipped": {
+    "message": "Favorite peste limita de $LIMIT$: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "errorSetupFormat": {
+    "message": "Nu pare o configurație din această extensie. Ar trebui să înceapă cu \"osg1:\"."
+  },
+  "errorSetupEmpty": {
+    "message": "Configurația nu conține nimic de adăugat."
+  },
+  "usageStats": {
+    "message": "Statistici de utilizare"
+  },
+  "sendAnonymousStats": {
+    "message": "Trimite statistici de utilizare anonime"
+  },
+  "usageStatsNote": {
+    "message": "Numără ce părți ale extensiei sunt folosite, ca să poată fi îmbunătățită. Niciodată numele organizațiilor, ale repo-urilor sau ce vizitezi. Dezactivat până îl activezi și îl poți dezactiva din nou oricând vrei."
+  },
+  "whatGetsSent": {
+    "message": "Ce se trimite când e activat"
+  },
+  "sentPopupOpened": {
+    "message": "Că popup-ul a fost deschis"
+  },
+  "sentOrgOpened": {
+    "message": "Că a fost deschisă o organizație și din ce buton"
+  },
+  "sentRepoOpened": {
+    "message": "Că a fost deschis un repo și dacă din favorite sau din recente"
+  },
+  "sentRepoStarred": {
+    "message": "Că unui repo i s-a pus sau i s-a scos steaua"
+  },
+  "sentNumberJumped": {
+    "message": "Că a fost deschis un issue, un PR sau un proiect după număr și din ce listă, dar niciodată numărul"
+  },
+  "sentTrackingToggled": {
+    "message": "Că urmărirea a fost întreruptă sau reluată"
+  },
+  "sentCounts": {
+    "message": "Aproximativ câte organizații și favorite ai, pe intervale"
+  },
+  "neverSent": {
+    "message": "Niciodată un nume, o adresă URL sau ceva care te identifică."
+  },
+  "errorEnterSlug": {
+    "message": "Introdu slug-ul unei organizații."
+  },
+  "errorInvalidSlug": {
+    "message": "Nu pare un slug GitHub valid (doar litere, cifre și cratime)."
+  },
+  "errorAlreadyInList": {
+    "message": "\"$SLUG$\" este deja în lista ta.",
+    "placeholders": {
+      "slug": {
+        "content": "$1",
+        "example": "nasa"
+      }
+    }
+  },
+  "errorClearRefused": {
+    "message": "Istoricul nu s-a putut șterge. Stocarea din Chrome a refuzat scrierea."
+  },
+  "errorStatsNotConfigured": {
+    "message": "Statisticile de utilizare nu sunt configurate în această versiune, așa că nu s-ar trimite nimic."
+  },
+  "errorPermissionDeclined": {
+    "message": "Permisiune refuzată, așa că statisticile de utilizare rămân dezactivate."
+  },
+  "disclaimer": {
+    "message": "Neoficial. Nu este afiliat cu GitHub, Inc. și nu este aprobat sau sponsorizat de aceasta. GitHub este o marcă comercială a GitHub, Inc."
+  }
+}
