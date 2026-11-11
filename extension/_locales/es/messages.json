@@ -213,7 +213,7 @@
     "message": "Aún no has fijado ningún repositorio favorito."
   },
   "recentReposSubtitle": {
-    "message": "La ventana emergente muestra los repositorios que has abierto hace poco en github.com. Esa lista se obtiene de los URLs de las pestañas que abres, se guarda solo en este equipo y nunca se envía a ningún sitio. Puedes pausarla cuando quieras con el enlace «Pausar» al final de la ventana."
+    "message": "La ventana emergente muestra los repositorios que has abierto hace poco en github.com. Esa lista se obtiene de las URL de las pestañas que abres, se guarda solo en este equipo y nunca se envía a ningún sitio. Puedes pausarla cuando quieras con el enlace «Pausar» al final de la ventana."
   },
   "clearRecentHistory": {
     "message": "Borrar el historial reciente"
@@ -234,7 +234,7 @@
     "message": "Copiado."
   },
   "pasteSetupLabel": {
-    "message": "O pega una configuración copiada desde otro perfil."
+    "message": "O pega una configuración copiada desde otro perfil"
   },
   "setupInPlaceholder": {
     "message": "osg1:...",
