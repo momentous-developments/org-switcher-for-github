@@ -3,7 +3,7 @@
     "message": "Org Switcher for GitHub"
   },
   "appDescription": {
-    "message": "Deschide dintr-un clic organizațiile tale GitHub și repo-urile recente sau favorite. Neoficial, nu este creat de GitHub."
+    "message": "Accesează cu un singur clic organizațiile tale GitHub și repo-urile recente sau favorite. Neoficial, nu este creat de GitHub."
   },
   "settings": {
     "message": "Setări"
@@ -21,16 +21,16 @@
     "message": "Repo-uri recente"
   },
   "popupOrgsEmpty": {
-    "message": "Nu ai adăugat încă nicio organizație. Dă clic pe ⚙ ca să adaugi."
+    "message": "Nu ai adăugat încă nicio organizație. Apasă pe ⚙ pentru a adăuga organizații."
   },
   "popupStatsPrompt": {
     "message": "Ajută la îmbunătățirea acestei extensii"
   },
   "trackingActive": {
-    "message": "Se urmăresc repo-urile recente"
+    "message": "Monitorizarea repo-urilor recente"
   },
   "trackingPaused": {
-    "message": "Urmărire întreruptă"
+    "message": "Monitorizare întreruptă"
   },
   "pause": {
     "message": "Întrerupe"
@@ -39,10 +39,10 @@
     "message": "Reia"
   },
   "pauseTrackingLabel": {
-    "message": "Întrerupe urmărirea repo-urilor recente"
+    "message": "Întrerupe monitorizarea repo-urilor recente"
   },
   "resumeTrackingLabel": {
-    "message": "Reia urmărirea repo-urilor recente"
+    "message": "Reia monitorizarea repo-urilor recente"
   },
   "openOrgRepositories": {
     "message": "Deschide repository-urile $ORG$",
@@ -76,16 +76,16 @@
     }
   },
   "jumpPlaceholder": {
-    "message": "Număr de issue sau PR"
+    "message": "Numărul problemei sau PR-ului"
   },
   "jumpLabel": {
-    "message": "Mergi la un issue, un pull request sau un proiect după număr"
+    "message": "Accesează o problemă, un pull request sau un proiect după număr"
   },
   "jumpPickHint": {
     "message": "↑↓ pentru a alege"
   },
   "jumpThisTab": {
-    "message": "Fila aceasta"
+    "message": "Acest tab"
   },
   "jumpProject": {
     "message": "Proiectul $NUMBER$",
@@ -150,7 +150,7 @@
     }
   },
   "favoriteLimitReached": {
-    "message": "Poți fixa cel mult $COUNT$ favorite. Scoate steaua de la unul ca să faci loc.",
+    "message": "Poți fixa până la $COUNT$ favorite. Elimină unul din lista de favorite pentru a face loc.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -159,13 +159,13 @@
     }
   },
   "errorSyncRefused": {
-    "message": "Nu s-a putut salva. Stocarea sincronizată din Chrome a refuzat scrierea."
+    "message": "Nu s-a putut salva. Spațiul de stocare pentru sincronizare al Chrome a refuzat salvarea datelor."
   },
   "optionsTitle": {
     "message": "Org Switcher for GitHub - Setări"
   },
   "optionsSubtitle": {
-    "message": "Adaugă organizațiile pe care vrei să le ai la îndemână. Introdu numele din adresa lor GitHub sau lipește adresa în sine. Merg și conturile personale - adaugă-ți numele de utilizator și setează tipul la Cont personal."
+    "message": "Adaugă organizațiile la care dorești să ai acces rapid. Introdu numele acestora din URL-ul GitHub sau lipește URL-ul complet. Sunt acceptate și conturile personale – adaugă propriul nume de utilizator și selectează tipul „Cont personal”."
   },
   "orgInputPlaceholder": {
     "message": "org-slug"
@@ -213,7 +213,7 @@
     "message": "Nu ai fixat încă niciun repo favorit."
   },
   "recentReposSubtitle": {
-    "message": "Popup-ul afișează repo-urile pe care le-ai deschis recent pe github.com. Lista se alcătuiește din adresele filelor pe care le deschizi, se păstrează doar pe acest computer și nu este trimisă nicăieri. O poți întrerupe oricând cu linkul Întrerupe din partea de jos a popup-ului."
+    "message": "Popup-ul afișează repo-urile pe care le-ai accesat recent pe github.com. Lista este generată pe baza adreselor URL ale filelor pe care le deschizi, este stocată doar pe acest dispozitiv și nu este trimisă nicăieri. Poți întrerupe oricând această funcție folosind link-ul Întrerupe din partea de jos a ferestrei pop-up."
   },
   "clearRecentHistory": {
     "message": "Șterge istoricul recent"
@@ -225,7 +225,7 @@
     "message": "Mută configurația într-un alt profil Chrome"
   },
   "moveSetupSubtitle": {
-    "message": "Chrome păstrează setările extensiilor separat pentru fiecare profil, așa că un al doilea profil pornește gol. Copiază-ți configurația de aici, apoi lipește-o în Setări în celălalt profil. Rămâne în clipboard - nu se trimite nimic nicăieri."
+    "message": "Chrome păstrează setările extensiilor separat pentru fiecare profil, astfel că un al doilea profil pornește fără nicio configurare. Copiază configurația de aici, apoi lipește-o în secțiunea Setări din celălalt profil. Aceasta rămâne în clipboard și nu este trimisă nicăieri."
   },
   "copySetup": {
     "message": "Copiază configurația mea"
@@ -272,10 +272,10 @@
     }
   },
   "errorSetupFormat": {
-    "message": "Nu pare o configurație din această extensie. Ar trebui să înceapă cu \"osg1:\"."
+    "message": "Aceasta nu pare să fie o configurație validă a acestei extensii. Ar trebui să înceapă cu „osg1:”."
   },
   "errorSetupEmpty": {
-    "message": "Configurația nu conține nimic de adăugat."
+    "message": "Această configurație nu conține niciun element de adăugat."
   },
   "usageStats": {
     "message": "Statistici de utilizare"
@@ -284,40 +284,40 @@
     "message": "Trimite statistici de utilizare anonime"
   },
   "usageStatsNote": {
-    "message": "Numără ce părți ale extensiei sunt folosite, ca să poată fi îmbunătățită. Niciodată numele organizațiilor, ale repo-urilor sau ce vizitezi. Dezactivat până îl activezi și îl poți dezactiva din nou oricând vrei."
+    "message": "Contorizează ce funcții ale extensiei sunt utilizate, pentru a putea fi îmbunătățită. Nu colectează niciodată numele organizațiilor sau ale repo-urilor și nici informații despre paginile pe care le vizitezi. Este dezactivată în mod implicit și o poți dezactiva din nou oricând dorești."
   },
   "whatGetsSent": {
     "message": "Ce se trimite când e activat"
   },
   "sentPopupOpened": {
-    "message": "Că popup-ul a fost deschis"
+    "message": "Faptul că fereastra pop-up a fost deschisă"
   },
   "sentOrgOpened": {
-    "message": "Că a fost deschisă o organizație și din ce buton"
+    "message": "Faptul că o organizație a fost deschisă și butonul prin care a fost accesată"
   },
   "sentRepoOpened": {
-    "message": "Că a fost deschis un repo și dacă din favorite sau din recente"
+    "message": "Faptul că un repo a fost deschis și dacă a fost accesat din lista de favorite sau din cea a repo-urilor recente"
   },
   "sentRepoStarred": {
-    "message": "Că unui repo i s-a pus sau i s-a scos steaua"
+    "message": "Faptul că un repo a fost adăugat sau eliminat din lista de favorite"
   },
   "sentNumberJumped": {
-    "message": "Că a fost deschis un issue, un PR sau un proiect după număr și din ce listă, dar niciodată numărul"
+    "message": "Faptul că o problemă, un PR sau un proiect a fost deschis prin tastarea numărului și secțiunea listei din care a fost ales, dar nu și numărul în sine"
   },
   "sentTrackingToggled": {
-    "message": "Că urmărirea a fost întreruptă sau reluată"
+    "message": "Faptul că monitorizarea a fost întreruptă sau reluată"
   },
   "sentCounts": {
-    "message": "Aproximativ câte organizații și favorite ai, pe intervale"
+    "message": "Numărul aproximativ de organizații și repo-uri favorite, exprimat pe intervale"
   },
   "neverSent": {
-    "message": "Niciodată un nume, o adresă URL sau ceva care te identifică."
+    "message": "Niciodată nume, adrese URL sau alte informații care te-ar putea identifica."
   },
   "errorEnterSlug": {
     "message": "Introdu slug-ul unei organizații."
   },
   "errorInvalidSlug": {
-    "message": "Nu pare un slug GitHub valid (doar litere, cifre și cratime)."
+    "message": "Acesta nu pare să fie un slug valid de organizație GitHub (sunt permise doar litere, cifre și cratime)."
   },
   "errorAlreadyInList": {
     "message": "\"$SLUG$\" este deja în lista ta.",
@@ -329,15 +329,15 @@
     }
   },
   "errorClearRefused": {
-    "message": "Istoricul nu s-a putut șterge. Stocarea din Chrome a refuzat scrierea."
+    "message": "Istoricul nu a putut fi șters. Spațiul de stocare Chrome a refuzat salvarea modificărilor."
   },
   "errorStatsNotConfigured": {
-    "message": "Statisticile de utilizare nu sunt configurate în această versiune, așa că nu s-ar trimite nimic."
+    "message": "Statisticile de utilizare nu sunt configurate în această versiune, așadar nu s-ar trimite nicio informație."
   },
   "errorPermissionDeclined": {
-    "message": "Permisiune refuzată, așa că statisticile de utilizare rămân dezactivate."
+    "message": "Permisiunea a fost refuzată, așa că statisticile de utilizare rămân dezactivate."
   },
   "disclaimer": {
-    "message": "Neoficial. Nu este afiliat cu GitHub, Inc. și nu este aprobat sau sponsorizat de aceasta. GitHub este o marcă comercială a GitHub, Inc."
+    "message": "Neoficial. Nu este afiliat, aprobat sau sponsorizat de GitHub, Inc. GitHub este o marcă comercială a GitHub, Inc."
   }
 }
