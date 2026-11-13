@@ -32,23 +32,23 @@
     "message": "Segíts jobbá tenni ezt a bővítményt"
   },
   "trackingActive": {
-    "message": "Repók rögzítése"
+    "message": "Legutóbbi repók követése"
   },
   "trackingPaused": {
-    "message": "Rögzítés szüneteltetve"
+    "message": "Követés szüneteltetve"
   },
   "pause": {
-    "message": "Szünet"
+    "message": "Szüneteltetés"
   },
   "resume": {
     "message": "Folytatás"
   },
   "pauseTrackingLabel": {
-    "message": "A legutóbbi repók rögzítésének szüneteltetése",
+    "message": "A legutóbbi repók követésének szüneteltetése",
     "description": "Accessible name for the Pause button, which on its own would announce as just \"Pause\"."
   },
   "resumeTrackingLabel": {
-    "message": "A legutóbbi repók rögzítésének folytatása"
+    "message": "A legutóbbi repók követésének folytatása"
   },
   "openOrgRepositories": {
     "message": "A(z) $ORG$ repóinak megnyitása",
@@ -89,13 +89,13 @@
     "message": "Ugrás issue-ra, pull requestre vagy projektre szám alapján"
   },
   "jumpPickHint": {
-    "message": "↑↓ választás"
+    "message": "↑↓ kiválasztás"
   },
   "jumpThisTab": {
-    "message": "Ez a lap"
+    "message": "Aktuális lap"
   },
   "jumpProject": {
-    "message": "Projekt $NUMBER$",
+    "message": "$NUMBER$. projekt",
     "placeholders": {
       "number": {
         "content": "$1",
@@ -117,7 +117,7 @@
     }
   },
   "jumpOpenProject": {
-    "message": "Projekt $NUMBER$ megnyitása itt: $ORG$",
+    "message": "A(z) $ORG$ $NUMBER$. projektjének megnyitása",
     "placeholders": {
       "number": {
         "content": "$1",
@@ -130,7 +130,7 @@
     }
   },
   "jumpHelp": {
-    "message": "Írj be egy számot, vagy owner/repo#szám formát egy itt nem szereplő repóhoz."
+    "message": "Írj be egy számot, vagy egy itt nem szereplő repó esetén használd az owner/repo#szám formátumot."
   },
   "addToFavorites": {
     "message": "Hozzáadás a kedvencekhez"
@@ -157,7 +157,7 @@
     }
   },
   "favoriteLimitReached": {
-    "message": "Legfeljebb $COUNT$ kedvencet rögzíthetsz. Vegyél le egy csillagot, hogy legyen hely.",
+    "message": "Legfeljebb $COUNT$ kedvencet rögzíthetsz. Távolíts el egyet a kedvencek közül, hogy legyen hely.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -173,7 +173,7 @@
     "description": "Browser tab title for the settings page."
   },
   "optionsSubtitle": {
-    "message": "Add hozzá azokat a szervezeteket, amelyeket gyorsan el akarsz érni. Írd be a nevet a GitHub-címből, vagy illeszd be magát a címet. A személyes fiókok is működnek - add meg a saját felhasználóneved, és állítsd a típusát Személyes fiókra."
+    "message": "Add hozzá azokat a szervezeteket, amelyeket gyorsan szeretnél elérni. Írd be a GitHub-címükben szereplő nevet, vagy illeszd be a teljes címet. Személyes fiókot is hozzáadhatsz: add meg a saját felhasználónevedet, és válaszd a „Személyes fiók” típust."
   },
   "orgInputPlaceholder": {
     "message": "org-slug",
@@ -216,13 +216,13 @@
     "message": "Kedvenc eltávolítása"
   },
   "favoritesSubtitle": {
-    "message": "A felugró ablakban kezelheted: kattints a csillagra egy legutóbbi repó mellett. Itt is eltávolíthatod őket."
+    "message": "A kedvenceket a felugró ablakban kezelheted a legutóbbi repók melletti csillagra kattintva. Itt is eltávolíthatod őket."
   },
   "noFavoritesYet": {
     "message": "Még nincs kedvencnek jelölt repó."
   },
   "recentReposSubtitle": {
-    "message": "A felugró ablak azokat a repókat sorolja fel, amelyeket mostanában nyitottál meg a github.com oldalon. A lista a megnyitott lapok címéből áll össze, csak ezen a számítógépen marad, és soha nem kerül sehová. Bármikor szüneteltetheted a felugró ablak alján lévő Szünet hivatkozással."
+    "message": "A felugró ablak a github.com oldalon nemrég megnyitott repókat sorolja fel. A lista a megnyitott lapok webcíme alapján áll össze, kizárólag ezen a számítógépen tárolódik, és a bővítmény sehová nem küldi el. A követést bármikor szüneteltetheted a felugró ablak alján található „Szüneteltetés” hivatkozással."
   },
   "clearRecentHistory": {
     "message": "Előzmények törlése"
@@ -231,19 +231,19 @@
     "message": "Az előzmények törölve."
   },
   "moveSetup": {
-    "message": "Konfiguráció áthelyezése másik Chrome-profilba"
+    "message": "Beállítások átvitele másik Chrome-profilba"
   },
   "moveSetupSubtitle": {
-    "message": "A Chrome profilonként külön tárolja a bővítmények beállításait, ezért egy második profil üresen indul. Másold ki itt a konfigurációdat, majd illeszd be a másik profil Beállításaiban. A vágólapon marad - semmit nem küld el sehova."
+    "message": "A Chrome minden profilhoz külön tárolja a bővítmények beállításait, ezért egy másik profilban ezek még nincsenek meg. Másold ki itt a beállításaidat, majd illeszd be őket a másik profilban a bővítmény beállításainál. A kimásolt adatok a vágólapon maradnak, a bővítmény sehová nem küldi el őket."
   },
   "copySetup": {
-    "message": "Konfigurációm másolása"
+    "message": "Beállításaim másolása"
   },
   "setupCopied": {
     "message": "Másolva."
   },
   "pasteSetupLabel": {
-    "message": "Vagy illessz be egy másik profilból másolt konfigurációt"
+    "message": "Vagy illeszd be egy másik profilból kimásolt beállításaidat"
   },
   "setupInPlaceholder": {
     "message": "osg1:..."
@@ -265,10 +265,10 @@
     }
   },
   "setupNothingNew": {
-    "message": "Ebből a konfigurációból minden megvan már ebben a profilban."
+    "message": "Az összes beillesztett beállítás már szerepel ebben a profilban."
   },
   "setupFavoritesSkipped": {
-    "message": "A korláton (legfeljebb $LIMIT$) felüli kedvencek: $COUNT$.",
+    "message": "$COUNT$ kedvencet nem sikerült hozzáadni, mert túllépnék a(z) $LIMIT$ elemes korlátot.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -281,10 +281,10 @@
     }
   },
   "errorSetupFormat": {
-    "message": "Ez nem ennek a bővítménynek a konfigurációjának tűnik. \"osg1:\" előtaggal kellene kezdődnie."
+    "message": "Úgy tűnik, ezek a beállítások nem ebből a bővítményből származnak. A beillesztett szövegnek „osg1:” előtaggal kell kezdődnie."
   },
   "errorSetupEmpty": {
-    "message": "Ebben a konfigurációban nincs mit hozzáadni."
+    "message": "A beillesztett beállítások nem tartalmaznak hozzáadható elemet."
   },
   "usageStats": {
     "message": "Használati statisztika"
@@ -293,34 +293,34 @@
     "message": "Névtelen használati statisztika küldése"
   },
   "usageStatsNote": {
-    "message": "Azt számolja, a bővítmény mely részeit használják, hogy fejleszteni lehessen. Soha nem a szervezeteid vagy a repóid nevét, és nem azt, amit meglátogatsz. Alapból ki van kapcsolva, és bármikor újra kikapcsolhatod."
+    "message": "A bővítmény egyes funkcióinak használatát összesíti, hogy segítsen a fejlesztésben. Nem gyűjti a szervezeteid vagy repóid nevét, sem a meglátogatott oldalak címét. Alapértelmezés szerint ki van kapcsolva. Te kapcsolhatod be, és bármikor kikapcsolhatod."
   },
   "whatGetsSent": {
-    "message": "Mi kerül elküldésre, ha be van kapcsolva"
+    "message": "Milyen adatokat küldünk, ha bekapcsolod"
   },
   "sentPopupOpened": {
     "message": "Hogy megnyílt a felugró ablak"
   },
   "sentOrgOpened": {
-    "message": "Hogy megnyílt egy szervezet, és melyik gombról"
+    "message": "Hogy megnyitottál egy szervezetet, és ehhez melyik gombot használtad"
   },
   "sentRepoOpened": {
-    "message": "Hogy megnyílt egy repó, és a kedvencekből vagy a legutóbbiakból-e"
+    "message": "Hogy megnyitottál egy repót, és azt a kedvencek vagy a legutóbbi repók közül választottad-e ki"
   },
   "sentRepoStarred": {
-    "message": "Hogy egy repó csillagot kapott vagy elvesztette azt"
+    "message": "Hogy hozzáadtál egy repót a kedvencekhez, vagy eltávolítottad onnan"
   },
   "sentNumberJumped": {
-    "message": "Hogy szám alapján megnyílt egy issue, PR vagy projekt, és melyik listából, de a számot soha"
+    "message": "Hogy a száma beírásával megnyitottál egy issue-t, PR-t vagy projektet, és a lista melyik részéből választottad ki. Magát a számot nem küldjük el"
   },
   "sentTrackingToggled": {
-    "message": "Hogy a rögzítés szünetelt vagy folytatódott"
+    "message": "Hogy szüneteltetted vagy folytattad a követést"
   },
   "sentCounts": {
-    "message": "Hozzávetőlegesen hány szervezeted és kedvenced van, sávokban"
+    "message": "Hogy hozzávetőleg hány szervezeted és kedvenced van, darabszám-tartományok szerint"
   },
   "neverSent": {
-    "message": "Soha nem név, URL vagy bármi, ami azonosít téged."
+    "message": "Nevet, URL-t vagy azonosításra alkalmas adatot soha nem küldünk el."
   },
   "errorEnterSlug": {
     "message": "Adj meg egy szervezetnevet."
@@ -341,12 +341,12 @@
     "message": "Nem sikerült törölni az előzményeket. A Chrome tárolója elutasította az írást."
   },
   "errorStatsNotConfigured": {
-    "message": "A használati statisztika nincs beállítva ebben a buildben, így semmi nem kerülne elküldésre."
+    "message": "Ebben a verzióban nincs beállítva a használati statisztikák küldése, így semmilyen adatot nem küldenénk el."
   },
   "errorPermissionDeclined": {
     "message": "Az engedélyt elutasítottad, így a használati statisztika kikapcsolva marad."
   },
   "disclaimer": {
-    "message": "Nem hivatalos. Nem áll kapcsolatban a GitHub, Inc.-kel, nem is támogatja vagy szponzorálja a GitHub, Inc. A GitHub a GitHub, Inc. védjegye."
+    "message": "Nem hivatalos bővítmény. Nem áll kapcsolatban a GitHub, Inc. vállalattal. A GitHub, Inc. nem hagyta jóvá, nem támogatja és nem szponzorálja a bővítményt. A GitHub a GitHub, Inc. védjegye."
   }
 }
