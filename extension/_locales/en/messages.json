@@ -318,7 +318,7 @@
     "message": "That a repo was starred or unstarred"
   },
   "sentNumberJumped": {
-    "message": "That an issue, PR or project was opened by number, and from which list, but never the number"
+    "message": "That an issue, PR or project was opened by typing its number, and which section of the list it was picked from, but not the number itself"
   },
   "sentTrackingToggled": {
     "message": "That tracking was paused or resumed"
