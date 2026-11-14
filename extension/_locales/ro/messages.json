@@ -76,7 +76,7 @@
     }
   },
   "jumpPlaceholder": {
-    "message": "Numărul problemei sau PR-ului"
+    "message": "Numărul problemei sau al PR-ului"
   },
   "jumpLabel": {
     "message": "Accesează o problemă, un pull request sau un proiect după număr"
@@ -85,7 +85,7 @@
     "message": "↑↓ pentru a alege"
   },
   "jumpThisTab": {
-    "message": "Acest tab"
+    "message": "Această filă"
   },
   "jumpProject": {
     "message": "Proiectul $NUMBER$",
@@ -207,7 +207,7 @@
     "message": "Elimină din favorite"
   },
   "favoritesSubtitle": {
-    "message": "Se gestionează din popup, dând clic pe steaua de lângă un repo recent. Le poți elimina și de aici."
+    "message": "Gestionate din fereastra pop-up, făcând clic pe steaua de lângă un repo recent. Le poți elimina tot de aici."
   },
   "noFavoritesYet": {
     "message": "Nu ai fixat încă niciun repo favorit."
@@ -287,7 +287,7 @@
     "message": "Contorizează ce funcții ale extensiei sunt utilizate, pentru a putea fi îmbunătățită. Nu colectează niciodată numele organizațiilor sau ale repo-urilor și nici informații despre paginile pe care le vizitezi. Este dezactivată în mod implicit și o poți dezactiva din nou oricând dorești."
   },
   "whatGetsSent": {
-    "message": "Ce se trimite când e activat"
+    "message": "Ce se trimite atunci când este activat"
   },
   "sentPopupOpened": {
     "message": "Faptul că fereastra pop-up a fost deschisă"
