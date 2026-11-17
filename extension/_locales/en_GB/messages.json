@@ -84,7 +84,7 @@
   },
   "jumpPlaceholder": {
     "message": "Issue or PR number",
-    "description": "Placeholder in the number field at the top of the popup. Kept short: the field is about 30 characters wide."
+    "description": "Placeholder in the number field at the top of the popup. Kept short: the field fits about 35 characters."
   },
   "jumpLabel": {
     "message": "Go to an issue, pull request or project by number"
