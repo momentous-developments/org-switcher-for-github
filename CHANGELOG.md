@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - A number field at the top of the popup goes straight to an issue, pull
   request or project. Type a number and every repo in your favorites and
@@ -13,9 +13,6 @@
 - Numbers open `/issues/{n}`, which GitHub redirects to the pull request or
   discussion when that is what the number is. The extension still makes no
   request to GitHub of its own.
-
-## 1.3.0
-
 - Settings can now move your setup to another Chrome profile. Chrome keeps
   extension settings separately for each profile, so a second profile starts
   out empty. The new section copies your organizations and favorites to the
@@ -26,9 +23,6 @@
   already there are left alone, matched without regard to case, and favorites
   stop at the usual limit of five, with anything that did not fit reported
   rather than dropped quietly.
-
-## 1.2.0
-
 - The extension now speaks British English as well as US English, picked up
   from the language Chrome is set to. Every visible string moved into
   `_locales`, and the manifest names `en` as the default, so an unrecognised
@@ -36,6 +30,9 @@
 - British English differs from US English only in spelling "favourite".
   "Organization" is left alone in both, since that is GitHub's own term and
   github.com spells it that way for a reader in the UK.
+- Spanish, Romanian and Hungarian, each read by a native speaker. Spanish
+  says "Organización", as GitHub's own Spanish pages do. GitHub is not
+  translated into Romanian or Hungarian, so those use the ordinary word.
 
 ## 1.1.0
 
