@@ -38,7 +38,8 @@ organization.
 
 ## Install
 
-Coming to the Chrome Web Store.
+Install it from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/ajgjeflcognjmcckdcbpnbaimhmhedcj).
 
 To run it from source instead:
 
