@@ -5,6 +5,8 @@
 - A light theme, matching GitHub's own, for the popup and the settings page. It
   follows the browser: light when Chrome is in light mode, dark otherwise, as
   before. There is no setting for it.
+- The settings page ends with "Built by Momentous", linking to momentous.dev.
+  It is a brand credit, so it stays in English in every language.
 
 ## 1.2.0
 

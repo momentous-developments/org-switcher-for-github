@@ -274,6 +274,21 @@ hr {
   margin: 20px 0 0;
 }
 
+.credit {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.credit a:hover {
+  color: var(--text);
+}
+
 /* Usage stats.
    A card rather than a bare section, because this is the one part of the page
    the popup can send someone to, and it has to be findable the moment it
