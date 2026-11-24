@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- A light theme, matching GitHub's own, for the popup and the settings page. It
+  follows the browser: light when Chrome is in light mode, dark otherwise, as
+  before. There is no setting for it.
+
 ## 1.2.0
 
 - A number field at the top of the popup goes straight to an issue, pull

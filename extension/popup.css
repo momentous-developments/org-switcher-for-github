@@ -10,6 +10,29 @@
   --track-on: #3fb950;
   --hover: #1c2128;
   --accent-dim: rgba(56, 139, 253, 0.15);
+  --accent-line: rgba(56, 139, 253, 0.4);
+  --tooltip-bg: #1c2128;
+  --tooltip-shadow: none;
+}
+
+/* GitHub's light theme, used when Chrome is in light mode. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #f6f8fa;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --accent: #0969da;
+    --star: #bf8700;
+    --star-idle: #818b98;
+    --track-on: #1a7f37;
+    --hover: #f3f4f6;
+    --accent-dim: rgba(9, 105, 218, 0.1);
+    --accent-line: rgba(9, 105, 218, 0.35);
+    --tooltip-bg: #ffffff;
+    --tooltip-shadow: 0 1px 3px rgba(31, 35, 40, 0.12);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -132,7 +155,7 @@ main {
 .proj-tag {
   flex-shrink: 0;
   padding: 1px 7px;
-  border: 1px solid rgba(56, 139, 253, 0.4);
+  border: 1px solid var(--accent-line);
   border-radius: 999px;
   color: var(--accent);
   font-size: 11px;
@@ -229,10 +252,11 @@ ul {
   top: 130%;
   left: 50%;
   transform: translateX(-50%);
-  background: #1c2128;
+  background: var(--tooltip-bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 4px;
+  box-shadow: var(--tooltip-shadow);
   padding: 3px 6px;
   font-size: 11px;
   line-height: 1.2;

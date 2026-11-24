@@ -6,6 +6,25 @@
   --text-muted: #8b949e;
   --accent: #238636;
   --danger: #f85149;
+  --button-edge: rgba(240, 246, 252, 0.1);
+  --lit-bg: #132a1b;
+  --lit-border: #2a5d38;
+}
+
+/* GitHub's light theme, used when Chrome is in light mode. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #f6f8fa;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --accent: #1f883d;
+    --danger: #d1242f;
+    --button-edge: rgba(31, 35, 40, 0.15);
+    --lit-bg: #dafbe1;
+    --lit-border: #aceebb;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -68,7 +87,7 @@ code {
 
 button[type="submit"] {
   background: var(--accent);
-  border: 1px solid rgba(240,246,252,0.1);
+  border: 1px solid var(--button-edge);
   border-radius: 6px;
   color: white;
   padding: 8px 14px;
@@ -274,8 +293,8 @@ hr {
 }
 
 .stats.lit {
-  background: #132a1b;
-  border-color: #2a5d38;
+  background: var(--lit-bg);
+  border-color: var(--lit-border);
   border-left-color: var(--accent);
 }
 
