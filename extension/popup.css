@@ -414,6 +414,32 @@ ul {
 
 /* Paused speaks in one color, rather than an amber warning with a blue link
    stapled to it. */
+/* While a number is typed, the footer says what Enter will open, so the list
+   of identical #42 rows has an explanation on the screen that shows it. */
+.jump-enter {
+  justify-content: flex-start;
+}
+
+/* .tracking-bar sets display: flex further down than .jump-hidden, so the
+   footer's two lines need the extra class to be hidden at all. */
+.tracking-bar.jump-hidden {
+  display: none;
+}
+
+.jump-enter kbd {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+.jump-enter b {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .tracking-bar.paused,
 .tracking-bar.paused .tracking-action {
   color: var(--star);

@@ -16,6 +16,10 @@
   the first, and text that matches nothing becomes a GitHub search. The
   suggestions are names, numbers and URLs only, so there is nothing new to
   translate.
+- While a number is typed, the line at the foot of the popup says what Enter
+  will open, such as "Open #42 in cli/cli", and follows the arrow keys. A list
+  of identical #42 rows read as a puzzle without it. The line is the selected
+  row's existing label, so it adds nothing to translate.
 - Neither adds a permission. Chrome reports the same single install warning as
   before, "Read and change your data on github.com".
 

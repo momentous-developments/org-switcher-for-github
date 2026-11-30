@@ -337,11 +337,39 @@ function openJump(item) {
   openUrl(item.url);
 }
 
+// The footer line is the selected row's own label, which is already
+// translated, with the number picked out. The message is asked for again with
+// a marker in the number's place, so a repo called repo1 does not get its 1
+// picked out too. The marker is a private-use character because Chrome's
+// getMessage strips \u0000 from substitutions. Built from text nodes, not
+// HTML, because it holds a repo name.
+const NUMBER_MARK = "\uE000";
+
+function renderEnterLine(item, number) {
+  const marked = item.repo
+    ? t("jumpOpenInRepo", NUMBER_MARK, `${item.repo.owner}/${item.repo.repo}`)
+    : t("jumpOpenProject", NUMBER_MARK, item.org);
+  const label = document.getElementById("jumpEnterLabel");
+  label.replaceChildren();
+  marked.split(NUMBER_MARK).forEach((part, i) => {
+    if (i > 0) {
+      const b = document.createElement("b");
+      b.textContent = String(number);
+      label.appendChild(b);
+    }
+    label.appendChild(document.createTextNode(part));
+  });
+}
+
 function select(index) {
-  if (jumpRows.length === 0) return;
+  const showEnter = jumpRows.length > 0;
+  document.getElementById("jumpEnter").classList.toggle("jump-hidden", !showEnter);
+  document.getElementById("trackingBar").classList.toggle("jump-hidden", showEnter);
+  if (!showEnter) return;
   selected = (index + jumpRows.length) % jumpRows.length;
   jumpRows.forEach((row, i) => row.btn.classList.toggle("selected", i === selected));
   jumpRows[selected].btn.scrollIntoView({ block: "nearest" });
+  renderEnterLine(jumpRows[selected].item, jumpRows[selected].number);
 }
 
 function renderJump() {
@@ -366,7 +394,7 @@ function renderJump() {
     ul.className = "repo-list";
     group.items.forEach((item) => {
       const li = makeJumpRow(item, parsed.number, jumpRows.length);
-      jumpRows.push({ item, btn: li.firstChild });
+      jumpRows.push({ item, btn: li.firstChild, number: parsed.number });
       ul.appendChild(li);
     });
     section.appendChild(ul);
