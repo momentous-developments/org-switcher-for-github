@@ -8,11 +8,8 @@ import {
 } from "./lib/analytics.js";
 import { recordDay, settle, shouldShowPrompt } from "./lib/prompt-schedule.js";
 import { MAX_FAVORITES } from "./lib/favorites.js";
-import {
-  issueOrPullUrl,
-  parseJumpInput,
-  parseRepoFromUrl,
-} from "./lib/parse-repo-url.js";
+import { parseJumpInput, parseRepoFromUrl } from "./lib/parse-repo-url.js";
+import { MAX_RECENT_SHOWN, jumpTargets } from "./lib/jump-targets.js";
 
 // Events are handed to the service worker rather than sent from here. Clicking
 // a row opens a tab, which closes the popup and would cancel a fetch started
@@ -28,7 +25,6 @@ function track(name, props) {
   }
 }
 
-const MAX_RECENT_SHOWN = 5;
 
 const ORG_ICON = `<svg class="org-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 14.25V2.75A1.75 1.75 0 0 1 3.25 1h9.5a1.75 1.75 0 0 1 1.75 1.75v11.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75V11h-3v3.25a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>`;
 const PERSON_ICON = `<svg class="org-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.005 6.005 0 0 1 3.431-5.142A3.999 3.999 0 0 1 8 1a4 4 0 0 1 2.561 7.073ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>`;
@@ -301,40 +297,22 @@ async function readTabRepo() {
 
 function jumpGroups(parsed) {
   const { number } = parsed;
-  const repoTarget = (repo, from) => ({
-    from,
-    url: issueOrPullUrl(repo.owner, repo.repo, number),
-    label: t("jumpOpenInRepo", number, `${repo.owner}/${repo.repo}`),
-    repo,
-  });
-
-  if (parsed.owner) return [{ items: [repoTarget(parsed, "typed")] }];
-
-  const { orgs, favorites, personalAccounts, recentRepos } = popupState;
-  const seen = new Set(tabRepo ? [tabRepo.key] : []);
-  const fresh = (r) => !seen.has(r.key) && seen.add(r.key);
-
-  return [
-    { heading: t("jumpThisTab"), items: tabRepo ? [repoTarget(tabRepo, "tab")] : [] },
-    { heading: t("favorites"), items: favorites.filter(fresh).map((r) => repoTarget(r, "favorite")) },
-    {
-      heading: t("recentRepos"),
-      items: recentRepos.filter(fresh).slice(0, MAX_RECENT_SHOWN).map((r) => repoTarget(r, "recent")),
-    },
-    {
-      heading: t("organizations"),
-      items: orgs.map((org) => {
-        const personal = isPersonalAccount(personalAccounts, org);
-        return {
-          from: "project",
-          url: ORG_DESTINATIONS.project(org, personal, number),
-          label: t("jumpOpenProject", number, org),
-          org,
-          personal,
-        };
-      }),
-    },
-  ].filter((g) => g.items.length > 0);
+  // owner/repo#number is a group of one, and has no heading.
+  const headings = {
+    tab: t("jumpThisTab"),
+    favorites: t("favorites"),
+    recent: t("recentRepos"),
+    orgs: t("organizations"),
+  };
+  return jumpTargets(parsed, { ...popupState, tabRepo }).map((group) => ({
+    heading: headings[group.kind],
+    items: group.items.map((item) => ({
+      ...item,
+      label: item.repo
+        ? t("jumpOpenInRepo", number, `${item.repo.owner}/${item.repo.repo}`)
+        : t("jumpOpenProject", number, item.org),
+    })),
+  }));
 }
 
 function makeJumpRow(item, number, index) {

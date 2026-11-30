@@ -2,12 +2,15 @@
 // list. No GitHub API calls are made: this only reads the tab's own URL, which
 // the github.com host permission already covers.
 //
+// It also answers the "gh" keyword in the address bar, from the same lists.
+//
 // It is also where usage events are sent from, when the user has turned them
 // on. They are sent from here rather than from the popup because clicking a
 // row opens a tab and closes the popup, which would cancel a fetch started
 // there. The worker outlives the click.
 
 import { parseRepoFromUrl } from "./lib/parse-repo-url.js";
+import { omniboxTargets, resolveOmniboxInput } from "./lib/omnibox.js";
 import {
   UMAMI_ENDPOINT,
   UMAMI_ORIGIN,
@@ -95,4 +98,43 @@ chrome.runtime.onMessage.addListener((message) => {
   if (message?.type !== "track" || typeof message.name !== "string") return;
   sendEvent(message.name, message.props || {});
   // No response is sent, so the channel is not held open.
+});
+
+// ----------------------------------------------------------- address bar
+
+async function omniboxState() {
+  const sync = await chrome.storage.sync.get({ orgs: [], favorites: [], personalAccounts: [] });
+  const { recentRepos } = await chrome.storage.local.get({ recentRepos: [] });
+  let tabRepo = null;
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    tabRepo = tab?.url ? parseRepoFromUrl(tab.url) : null;
+  } catch {
+    // No tab to read is the same as a tab that is not on GitHub.
+  }
+  return { ...sync, recentRepos, tabRepo };
+}
+
+const translate = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String));
+
+// The first target becomes the default suggestion, the one Enter takes, so the
+// best match and the plain Enter always agree. With no target, Enter searches
+// GitHub, and the default line says so with the search URL rather than a
+// sentence, which would need translating.
+chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
+  const targets = omniboxTargets(text, await omniboxState(), translate);
+  const [first, ...rest] = targets;
+  chrome.omnibox.setDefaultSuggestion({
+    description: first ? first.description : "<url>github.com/search?q=%s</url>",
+  });
+  suggest(rest.map((t) => ({ content: t.url, description: t.description })));
+});
+
+chrome.omnibox.onInputEntered.addListener(async (text, disposition) => {
+  const url = resolveOmniboxInput(text, await omniboxState(), translate);
+  if (disposition === "currentTab") {
+    chrome.tabs.update({ url });
+  } else {
+    chrome.tabs.create({ url, active: disposition === "newForegroundTab" });
+  }
 });

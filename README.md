@@ -27,6 +27,10 @@ organization.
   with the repo in your current tab first, so the number and Enter is usually
   enough. Organizations offer their project with that number. For a repo
   outside your lists, type it the way GitHub writes it: `owner/repo#123`.
+- **From the keyboard.** Alt+Shift+G (Option+Shift+G on a Mac) opens the
+  popup with the cursor in the number field. Or skip the popup: type `gh`
+  and Tab in the address bar, then a number or part of a repo or
+  organization name. Change the shortcut at `chrome://extensions/shortcuts`.
 - **Moving between profiles.** Chrome keeps extension settings separately for
   each profile, so a second profile starts out empty. Settings can copy your
   organizations and favorites to the clipboard as one line of text, and add

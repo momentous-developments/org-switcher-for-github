@@ -7,6 +7,17 @@
   before. There is no setting for it.
 - The settings page ends with "Built by Momentous", linking to momentous.dev.
   It is a brand credit, so it stays in English in every language.
+- Alt+Shift+G (Option+Shift+G on a Mac) opens the popup, with the cursor
+  already in the number field, so the shortcut, a number and Enter reach an
+  issue without the mouse. It can be changed at `chrome://extensions/shortcuts`.
+- The address bar answers to `gh`. Type `gh`, Tab, then a number to get the
+  same choices the popup's number field offers, in the same order, or part of
+  a name to match your favorites, recent repos and organizations. Enter takes
+  the first, and text that matches nothing becomes a GitHub search. The
+  suggestions are names, numbers and URLs only, so there is nothing new to
+  translate.
+- Neither adds a permission. Chrome reports the same single install warning as
+  before, "Read and change your data on github.com".
 
 ## 1.2.0
 

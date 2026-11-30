@@ -34,6 +34,10 @@ function installChromeStub() {
     tabs: { onUpdated: { addListener: (fn) => listeners.push(fn) } },
     runtime: { onMessage: { addListener: (fn) => messageListeners.push(fn) } },
     permissions: { contains: async () => granted.value },
+    omnibox: {
+      onInputChanged: { addListener: () => {} },
+      onInputEntered: { addListener: () => {} },
+    },
   };
 
   globalThis.fetch = async (url, init) => {
