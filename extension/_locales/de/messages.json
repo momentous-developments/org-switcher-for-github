@@ -213,7 +213,7 @@
     "message": "Noch keine Repositories als Favorit angeheftet."
   },
   "recentReposSubtitle": {
-    "message": "Im Popup stehen die Repositories, die du zuletzt auf github.com geöffnet hast. Diese Liste wird aus den Adressen der geöffneten Tabs ermittelt, bleibt nur auf diesem Computer und wird nirgendwohin gesendet. Du kannst sie jederzeit über „Pausieren“ unten im Popup anhalten."
+    "message": "Im Popup stehen die Repositories, die du zuletzt auf github.com geöffnet hast. Diese Liste wird aus den Adressen der geöffneten Tabs ermittelt, bleibt nur auf diesem Computer und wird niemals irgendwohin gesendet. Du kannst sie jederzeit über „Pausieren“ unten im Popup anhalten."
   },
   "clearRecentHistory": {
     "message": "Verlauf löschen"
