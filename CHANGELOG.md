@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - A light theme, matching GitHub's own, for the popup and the settings page. It
   follows the browser: light when Chrome is in light mode, dark otherwise, as
