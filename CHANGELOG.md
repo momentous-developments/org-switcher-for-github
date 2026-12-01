@@ -22,6 +22,9 @@
   row's existing label, so it adds nothing to translate.
 - Neither adds a permission. Chrome reports the same single install warning as
   before, "Read and change your data on github.com".
+- German, read by a native speaker. It says "Organisation", as GitHub's own
+  German pages do, and "Repositories" for the plural, the loanword German
+  developers use, where GitHub's pages write "Repositorys".
 
 ## 1.2.0
 
