@@ -9,7 +9,7 @@
     "message": "Einstellungen"
   },
   "dismiss": {
-    "message": "Schließen"
+    "message": "Ablehnen"
   },
   "organizations": {
     "message": "Organisationen"
@@ -82,7 +82,7 @@
     "message": "Ein Problem, eine Pull-Anfrage oder ein Projekt per Nummer öffnen"
   },
   "jumpPickHint": {
-    "message": "↑↓ zum Wählen"
+    "message": "↑↓ zum Auswählen"
   },
   "jumpThisTab": {
     "message": "Dieser Tab"
@@ -123,7 +123,7 @@
     }
   },
   "jumpHelp": {
-    "message": "Gib eine Nummer ein, oder owner/repo#nummer für ein Repository, das hier nicht steht."
+    "message": "Gib eine Nummer ein, oder die owner/repo#Nummer für ein Repository, das hier nicht aufgezählt ist."
   },
   "addToFavorites": {
     "message": "Zu Favoriten hinzufügen"
@@ -225,7 +225,7 @@
     "message": "Deine Einrichtung in ein anderes Chrome-Profil übertragen"
   },
   "moveSetupSubtitle": {
-    "message": "Chrome speichert die Einstellungen von Erweiterungen für jedes Profil getrennt, deshalb beginnt ein zweites Profil leer. Kopiere hier deine Einrichtung und füge sie in den Einstellungen des anderen Profils ein. Sie bleibt in deiner Zwischenablage - gesendet wird nichts."
+    "message": "Chrome speichert die Einstellungen von Erweiterungen für jedes Profil getrennt, deshalb beginnt ein zweites Profil leer. Kopiere hier deine Einrichtung und füge sie in die Einstellungen des anderen Profils ein. Sie bleibt in deiner Zwischenablage - gesendet wird nichts."
   },
   "copySetup": {
     "message": "Einrichtung kopieren"
@@ -278,7 +278,7 @@
     "message": "Das sieht nicht nach einer Einrichtung dieser Erweiterung aus. Sie sollte mit „osg1:“ beginnen."
   },
   "errorSetupEmpty": {
-    "message": "In dieser Einrichtung ist nichts zum Hinzufügen."
+    "message": "In dieser Einrichtung ist nichts zum Hinzufügen enthalten."
   },
   "usageStats": {
     "message": "Nutzungsstatistiken"
@@ -287,7 +287,7 @@
     "message": "Anonyme Nutzungsstatistiken senden"
   },
   "usageStatsNote": {
-    "message": "Zählt, welche Teile der Erweiterung genutzt werden, damit sie verbessert werden kann. Niemals deine Organisationsnamen, Repository-Namen oder was du besuchst. Standardmäßig aus, und du kannst es jederzeit wieder ausschalten."
+    "message": "Zählt, welche Teile der Erweiterung genutzt werden, damit sie verbessert werden kann. Niemals deine Organisationsnamen, Repository-Namen oder was du besuchst. Standardmäßig aus, außer du schaltest es ein, und du kannst es jederzeit wieder ausschalten."
   },
   "whatGetsSent": {
     "message": "Was gesendet wird, wenn es aktiv ist"
@@ -305,7 +305,7 @@
     "message": "Dass ein Repository mit einem Stern versehen oder der Stern entfernt wurde"
   },
   "sentNumberJumped": {
-    "message": "Dass ein Problem, eine Pull-Anfrage oder ein Projekt per Nummer geöffnet wurde, und aus welcher Liste, aber nie die Nummer"
+    "message": "Dass ein Problem, eine Pull-Anfrage oder ein Projekt per Nummer geöffnet wurde, und aus welcher Liste, aber nie die Nummer selbst"
   },
   "sentTrackingToggled": {
     "message": "Dass die Erfassung pausiert oder fortgesetzt wurde"
