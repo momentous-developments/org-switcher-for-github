@@ -92,6 +92,15 @@ test("Enter opens a chosen suggestion as it is, else the best match, else a sear
   );
 });
 
+test("a full repo name ending in digits opens that repo", () => {
+  const listed = { ...state, favorites: [repo("openai", "gpt-2")] };
+  assert.equal(resolveOmniboxInput("openai/gpt-2", listed, translate), "https://github.com/openai/gpt-2");
+  assert.equal(
+    resolveOmniboxInput("openai/gpt-2", state, translate),
+    "https://github.com/search?q=openai%2Fgpt-2"
+  );
+});
+
 test("the manifest declares the keyword and the popup shortcut", () => {
   const manifest = JSON.parse(readFileSync(new URL("../extension/manifest.json", import.meta.url)));
   assert.equal(manifest.omnibox.keyword, "gh");

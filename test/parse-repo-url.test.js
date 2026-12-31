@@ -155,6 +155,21 @@ test("anything that is not yet a whole reference is refused, not guessed", () =>
   }
 });
 
+test("a repo name ending in digits is not a reference to one of its issues", () => {
+  for (const name of ["openai/gpt-2", "kitly-co/web3", "kitly-co/2048"]) {
+    assert.equal(parseJumpInput(name), null, `accepted "${name}"`);
+  }
+  assert.deepEqual(parseJumpInput("openai/gpt-2#5"), {
+    owner: "openai",
+    repo: "gpt-2",
+    key: "openai/gpt-2",
+    number: 5,
+  });
+  // A space separates as well as a # does.
+  assert.equal(parseJumpInput("openai/gpt-2 5").number, 5);
+  assert.equal(parseJumpInput("openai/gpt-2 #5").number, 5);
+});
+
 test("zero is not a number GitHub hands out", () => {
   assert.equal(parseJumpInput("0"), null);
   assert.equal(parseJumpInput("nasa/api#0"), null);
