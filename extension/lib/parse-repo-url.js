@@ -59,9 +59,10 @@ export function issueOrPullUrl(owner, repo, number) {
   return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues/${number}`;
 }
 
-const JUMP_NUMBER = String.raw`#?(\d{1,9})`;
-const BARE_JUMP = new RegExp(`^${JUMP_NUMBER}$`);
-const REPO_JUMP = new RegExp(`^([^/\\s]+)/([^/#\\s]+)\\s*${JUMP_NUMBER}$`);
+const BARE_JUMP = /^#?(\d{1,9})$/;
+// A # or a space has to come before the number. Repo names can end in digits,
+// so without one "openai/gpt-2" would read as #2 in a repo called "gpt-".
+const REPO_JUMP = /^([^/\s]+)\/([^/#\s]+)(?:\s*#|\s+)(\d{1,9})$/;
 
 // What the popup's number field accepts: a bare number, with or without the
 // #, or owner/repo#number for a repo that is not in any of the user's lists.

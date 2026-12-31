@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- A repo name that ends in digits, such as `openai/gpt-2`, is read as that repo
+  and no longer as issue 2 in a repo called `gpt-`. An issue number after a repo
+  name needs a `#` or a space before it.
+
 ## 1.3.0
 
 - A light theme, matching GitHub's own, for the popup and the settings page. It
